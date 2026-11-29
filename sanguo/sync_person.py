@@ -1,6 +1,6 @@
 """Append or refresh one completed character using a verified A3 PDF and source ZIP."""
 from argparse import ArgumentParser
-from base64 import b64encode
+from base64 import b64decode, b64encode
 from io import BytesIO
 from pathlib import Path
 from zipfile import ZipFile
@@ -11,8 +11,8 @@ from PIL import Image
 
 from timeline_art import render_scenes
 
-def read_index(path):
-    return json.loads(path.read_text().removeprefix('window.ATLAS = ').strip().removesuffix(';'))
+def read_index(path, prefix='window.ATLAS = '):
+    return json.loads(path.read_text().removeprefix(prefix).strip().removesuffix(';'))
 
 def write_js(path,prefix,obj):
     path.parent.mkdir(parents=True,exist_ok=True)
@@ -70,6 +70,10 @@ def rgb(pix):
 def sync(directory,pdf,archive,replace=False):
     index=directory/'atlas-data.js'
     people=read_index(index)
+    updates_index=directory/'atlas-updates.js'
+    updates_prefix='window.ATLAS_UPDATES = '
+    updates=read_index(updates_index,updates_prefix) if updates_index.exists() else []
+    people=list({entry['slug']:entry for entry in people+updates}.values())
     with ZipFile(archive) as files:
         data_files=[n for n in files.namelist() if '事件与地理数据' in n and n.endswith('.json')]
         if len(data_files)!=1:
@@ -103,8 +107,15 @@ def sync(directory,pdf,archive,replace=False):
     scene_path.write_text(json.dumps(scenes,separators=(',',':'))+'\n')
     people=[p for p in people if p['slug']!=slug]+[person]
     people.sort(key=lambda item:int(item['slug'][3:]))
-    write_js(directory/'assets'/f'{slug}.js',"window.ATLAS_MEDIA["+repr(slug)+"] = ",pack)
-    write_js(index,'window.ATLAS = ',people)
+    if updates_index.exists():
+        for field,value in pack.items():
+            suffix='pdf' if field=='pdf' else 'webp'
+            (directory/'assets'/f'{slug}-{field}.{suffix}').write_bytes(b64decode(value.split(',',1)[1]))
+        updated_slugs={entry['slug'] for entry in updates} | {slug}
+        write_js(updates_index,updates_prefix,[entry for entry in people if entry['slug'] in updated_slugs])
+    else:
+        write_js(directory/'assets'/f'{slug}.js',"window.ATLAS_MEDIA["+repr(slug)+"] = ",pack)
+        write_js(index,'window.ATLAS = ',people)
     print(f'{slug} {person["name"]}: {len(person["events"])} events; atlas: {len(people)} characters')
 
 if __name__=='__main__':

@@ -1,5 +1,7 @@
 'use strict';
-const people = window.ATLAS;
+const updates = new Map((window.ATLAS_UPDATES || []).map(person => [person.slug, person]));
+const people = [...new Map([...window.ATLAS.map(person => [person.slug, person]), ...updates]).values()]
+  .sort((first, second) => Number(first.slug.slice(3)) - Number(second.slug.slice(3)));
 const app = document.querySelector('#app');
 const poster = document.querySelector('#plate');
 const byId = Object.fromEntries(people.map(p => [p.slug,p]));
@@ -7,6 +9,14 @@ const portraits = id => byId[id]?.thumb || '';
 window.ATLAS_MEDIA = {};
 const pendingMedia = new Map();
 function loadMedia(id){
+  if(updates.has(id)){
+    const version = document.querySelector('script[src^="atlas-updates.js"]').src.split('?')[1] || '';
+    return Promise.resolve({
+      portrait:'assets/'+id+'-portrait.webp?'+version,
+      poster:'assets/'+id+'-poster.webp?'+version,
+      pdf:'assets/'+id+'-pdf.pdf?'+version,
+    });
+  }
   if(window.ATLAS_MEDIA[id]) return Promise.resolve(window.ATLAS_MEDIA[id]);
   if(!pendingMedia.has(id)){
     pendingMedia.set(id,new Promise((resolve,reject)=>{
@@ -22,7 +32,7 @@ function loadMedia(id){
 const pendingScenes = new Map();
 function eventScenes(person) {
   if (!pendingScenes.has(person)) {
-    const request = fetch('assets/chronology/' + person + '.json?v=timeline-3').then(response => {
+    const request = fetch('assets/chronology/' + person + '.json?v=timeline-3'+(person==='sg-032'?'-sg032-r2':'')).then(response => {
       if (!response.ok) throw new Error('Unable to load event illustrations');
       return response.json();
     }).catch(error => {
@@ -52,6 +62,11 @@ function observeScenes(panel) {
   }
 }
 function downloadPdf(person,pack){
+  if(!pack.pdf.startsWith('data:')){
+    const link=document.createElement('a');
+    link.href=pack.pdf; link.download=person.name+'_A3.pdf'; document.body.append(link); link.click(); link.remove();
+    return;
+  }
   const raw=atob(pack.pdf.split(',')[1]), bytes=Uint8Array.from(raw,c=>c.charCodeAt(0));
   const url=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));
   const link=document.createElement('a');
