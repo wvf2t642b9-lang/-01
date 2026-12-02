@@ -15,12 +15,10 @@ h1{font:700 clamp(25px,6vw,40px)/1.1 "Songti SC","Noto Serif CJK SC",serif;margi
 figure{margin:0}
 .stage{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#221d17}
 .art{position:relative;overflow:hidden;aspect-ratio:16/9;background:#28201b}
-.art img{width:100%;height:100%;object-fit:cover;display:block}
+.art img{width:100%;height:100%;object-fit:contain;display:block}
 .art .veil{position:absolute;inset:0;pointer-events:none}
-.art.moving img{animation:scan var(--speed) cubic-bezier(.22,.61,.36,1) both;transform-origin:var(--origin,50% 45%)}
 .art.moving .veil{animation:arrive .28s ease-out both}
-.art.hold img,.art.hold .veil{animation-play-state:paused}
-@keyframes scan{from{transform:translate(var(--from,-.6%),0) scale(1.025)}to{transform:translate(var(--to,.7%),var(--lift,-.6%)) scale(1.13)}}
+.art.hold .veil{animation-play-state:paused}
 @keyframes arrive{from{opacity:.9;background:radial-gradient(ellipse at 50% 50%,transparent 12%,#191713 96%)}to{opacity:0;background:#191713}}
 .stage figcaption{background:#f4ead8;color:#241f1b;font:700 clamp(20px,5vw,34px)/1.45 "Songti SC","Noto Serif CJK SC",serif;text-align:center;padding:10px 12px;min-height:58px}
 nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:13px}
@@ -31,21 +29,21 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 .spacer{flex:1}.seek{width:100%;accent-color:var(--accent);margin:11px 0 15px;display:block}
 .strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
 .thumb{padding:0;overflow:hidden;text-align:center;font:inherit;min-height:0}
-.thumb img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-bottom:1px solid var(--line)}
+.thumb img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;border-bottom:1px solid var(--line)}
 .thumb span{display:block;min-height:3em;padding:6px 5px 5px;line-height:1.35;font-family:"Songti SC","Noto Serif CJK SC",serif}
 .thumb[aria-current=true]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);color:#ffd7b8}
 @media(max-width:650px){.strip{grid-template-columns:repeat(3,minmax(0,1fr))}nav{gap:6px}button,select{padding:7px 8px;font-size:14px}}
-@media(prefers-reduced-motion:reduce){.art.moving img,.art.moving .veil{animation:none}}
+@media(prefers-reduced-motion:reduce){.art.moving .veil{animation:none}}
 </style></head>
 <body><div class="shell">
 <header><div><h1>滕王阁序</h1><div class="byline">唐 · 王勃</div></div><span class="position" id="position"></span></header>
 <main>
 <figure class="stage"><div id="art" class="art"><img id="main" src="" alt=""><div class="veil" aria-hidden="true"></div></div><figcaption id="caption" aria-live="off"></figcaption></figure>
 <nav aria-label="播放控制"><button type="button" id="previous">上一格</button><button type="button" class="primary" id="play">播放</button><button type="button" id="next">下一格</button><div class="spacer"></div><select id="pace" aria-label="播放速度"><option value="3700">慢速</option><option value="2700" selected>标准</option><option value="1800">快速</option></select><button type="button" id="start">回开篇</button></nav>
-<input class="seek" type="range" min="1" max="147" value="1" id="seek" aria-label="选择漫画格">
+<input class="seek" type="range" min="0" max="147" value="0" id="seek" aria-label="选择漫画格">
 <div class="strip" id="strip" aria-label="本页分格"></div>
 </main></div>
 <script defer src="frames-1.js"></script>
 <script defer src="frames-2.js"></script>
 <script defer src="frames-3.js"></script>
-<script defer src="player.js"></script></body></html>
+<script defer src="player.js?v=full-frame"></script></body></html>

@@ -1,5 +1,13 @@
 "use strict";
-const frames=[...tengwangPart1, ...tengwangPart2, ...tengwangPart3];
+const prefaceFrames=[...tengwangPart1, ...tengwangPart2, ...tengwangPart3];
+const revisedFrames=new Set([21, 41, 54, 57, 59, 63, 64, 85, 98, 101, 104, 105, 117, 118, 130, 133]);
+const revisedArt=number=>`final-art/${String(number).padStart(3,"0")}.webp`;
+const frames=[
+  {line:"《滕王阁序》 唐 · 王勃",page:0,src:revisedArt(0)},
+  ...prefaceFrames.map((frame,i)=>revisedFrames.has(i+1)
+    ? {...frame,src:revisedArt(i+1)}
+    : frame),
+];
 const elements=Object.fromEntries(["art","main","caption","position","previous","play","next","pace","start","seek","strip"].map(id=>[id,document.getElementById(id)]));
 let index=0, playing=false, timer=null, group=-1, runTime=0, countdown=0;
 const pages=new Map();
@@ -7,9 +15,9 @@ frames.forEach((frame,i)=>{
   if(!pages.has(frame.page)) pages.set(frame.page,[]);
   pages.get(frame.page).push(i);
 });
-elements.seek.max=frames.length;
+elements.seek.max=prefaceFrames.length;
 const waitTime=()=>Number(elements.pace.value)+Math.max(0,frames[index].line.length-8)*80;
-const asset=frame=>"data:image/jpeg;base64,"+frame.image;
+const asset=frame=>frame.src ?? "data:image/jpeg;base64,"+frame.image;
 function drawThumbnails() {
   const newGroup=frames[index].page;
   if(newGroup!==group){
@@ -48,17 +56,14 @@ function restartMotion(){
 function display(){
   const f=frames[index];
   elements.main.src=asset(f);
+  elements.main.alt=index===0 ? f.line : "";
+  elements.caption.hidden=index===0;
   elements.caption.textContent=f.line;
-  elements.position.textContent=(index+1)+" / "+frames.length;
-  elements.seek.value=index+1;
-  elements.seek.setAttribute("aria-valuetext",(index+1)+" · "+f.line);
+  elements.position.textContent=index===0 ? "片头" : index+" / "+prefaceFrames.length;
+  elements.seek.value=index;
+  elements.seek.setAttribute("aria-valuetext",index===0 ? "片头 · "+f.line : index+" · "+f.line);
   elements.previous.disabled=index===0;
   elements.next.disabled=index===frames.length-1;
-  elements.art.style.setProperty("--origin",f.origin);
-  elements.art.style.setProperty("--from",index%2?"-.65%":".65%");
-  elements.art.style.setProperty("--to",index%2? "1%":"-1%");
-  elements.art.style.setProperty("--lift",index%3?"-.7%":".6%");
-  elements.art.style.setProperty("--speed",waitTime()+"ms");
   drawThumbnails();
   restartMotion();
   schedule(waitTime());
@@ -86,7 +91,7 @@ elements.play.addEventListener("click",toggle);
 elements.start.addEventListener("click",()=>go(0));
 elements.previous.addEventListener("click",()=>go(index-1));
 elements.next.addEventListener("click",()=>go(index+1));
-elements.seek.addEventListener("input",()=>go(Number(elements.seek.value)-1));
+elements.seek.addEventListener("input",()=>go(Number(elements.seek.value)));
 elements.pace.addEventListener("change",display);
 document.addEventListener("keydown",event=>{
   if(event.altKey||event.ctrlKey||event.metaKey||event.target.closest("button,input,select"))return;
