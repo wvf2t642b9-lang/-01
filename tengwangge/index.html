@@ -3,6 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>滕王阁序</title>
+<link rel="preload" as="image" href="final-art/000.webp">
 <style>
 :root{color-scheme:dark;--ink:#f3e9d8;--dim:#c8b6a7;--line:#484140;--base:#171816;--card:#24231f;--accent:#e6a476}
 *{box-sizing:border-box}
@@ -38,12 +39,10 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 <body><div class="shell">
 <header><div><h1>滕王阁序</h1><div class="byline">唐 · 王勃</div></div><span class="position" id="position"></span></header>
 <main>
-<figure class="stage"><div id="art" class="art"><img id="main" src="" alt=""><div class="veil" aria-hidden="true"></div></div><figcaption id="caption" aria-live="off"></figcaption></figure>
+<figure class="stage"><div id="art" class="art"><img id="main" src="final-art/000.webp" fetchpriority="high" alt="《滕王阁序》 唐 · 王勃"><div class="veil" aria-hidden="true"></div></div><figcaption id="caption" aria-live="off" hidden></figcaption></figure>
 <nav aria-label="播放控制"><button type="button" id="previous">上一格</button><button type="button" class="primary" id="play">播放</button><button type="button" id="next">下一格</button><div class="spacer"></div><select id="pace" aria-label="播放速度"><option value="3700">慢速</option><option value="2700" selected>标准</option><option value="1800">快速</option></select><button type="button" id="start">回开篇</button></nav>
 <input class="seek" type="range" min="0" max="147" value="0" id="seek" aria-label="选择漫画格">
 <div class="strip" id="strip" aria-label="本页分格"></div>
 </main></div>
-<script defer src="frames-1.js"></script>
-<script defer src="frames-2.js"></script>
-<script defer src="frames-3.js"></script>
-<script defer src="player.js?v=full-frame"></script></body></html>
+<script defer src="captions-v2.js"></script>
+<script defer src="player-v2.js"></script></body></html>
