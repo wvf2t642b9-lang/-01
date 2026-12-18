@@ -5,7 +5,21 @@ const people = [...new Map([...window.ATLAS.map(person => [person.slug, person])
 const app = document.querySelector('#app');
 const poster = document.querySelector('#plate');
 const byId = Object.fromEntries(people.map(p => [p.slug,p]));
-const portraits = id => byId[id]?.thumb || '';
+const portraits = id => {
+  const t = byId[id]?.thumb || '';
+  if (!t.startsWith('assets/thumbs/')) return t;
+  // Bust only a revised thumbnail, not every thumbnail on each weekly release.
+  return t + (updates.has(id) ? '?v=' + (document.querySelector('script[src^="atlas-updates.js"]')?.src.split('?')[1] || '') : '');
+};
+const cardObserver = typeof IntersectionObserver === 'function'
+  ? new IntersectionObserver(entries => {
+      for (const {target, isIntersecting} of entries) {
+        if (!isIntersecting) continue;
+        cardObserver.unobserve(target);
+        target.src = target.dataset.thumb;
+      }
+    }, {rootMargin:'180px 0px'})
+  : null;
 window.ATLAS_MEDIA = {};
 const pendingMedia = new Map();
 function loadMedia(id){
@@ -111,17 +125,20 @@ function route(){
   return [page||'people',id,extra];
 }
 function cards(list){
-  return list.map(p=>'<a class="card" href="#person/'+p.slug+'"><img src="'+portraits(p.slug)+'" alt="'+esc(p.name)+'立像" loading="lazy"><div><strong>'+esc(p.name)+'</strong><small>'+esc(p.courtesy?'字'+p.courtesy:p.id)+'</small></div></a>').join('') || '<p class="empty">未找到符合条件的人物。</p>';
+  return list.map(p=>'<a class="card" href="#person/'+p.slug+'"><img '+(cardObserver?'data-thumb':'src')+'="'+esc(portraits(p.slug))+'" alt="'+esc(p.name)+'立像" width="160" height="168" decoding="async"><div><strong>'+esc(p.name)+'</strong><small>'+esc(p.courtesy?'字'+p.courtesy:p.id)+'</small></div></a>').join('') || '<p class="empty">未找到符合条件的人物。</p>';
 }
 function gallery(){
-  app.innerHTML='<section class="hero"><div class="hero-art" aria-hidden="true">'+['sg-006','sg-022','sg-003'].map(id=>'<img src="'+portraits(id)+'" alt="">').join('')+'</div><div class="hero-copy"><h1>三国群英图鉴</h1><p>沿着山河与纪年，读'+people.length+'位三国人物的行迹。<br>从一位人物出发，也可以从一个地名读起。</p><div class="actions"><a class="action primary" href="#map">打开行迹地图</a><a class="action" href="#years">浏览纪年</a></div></div></section>'
+  app.innerHTML='<section class="hero"><div class="hero-art" aria-hidden="true">'+['sg-006','sg-022','sg-003'].map(id=>'<img src="'+esc(portraits(id))+'" alt="" decoding="async"'+(id==='sg-006'?' fetchpriority="high"':'')+'>').join('')+'</div><div class="hero-copy"><h1>三国群英图鉴</h1><p>沿着山河与纪年，读'+people.length+'位三国人物的行迹。<br>从一位人物出发，也可以从一个地名读起。</p><div class="actions"><a class="action primary" href="#map">打开行迹地图</a><a class="action" href="#years">浏览纪年</a></div></div></section>'
     +'<section class="wrap"><div class="bar"><div><h2>人物名录</h2><p class="muted" id="count"></p></div><input id="search" class="search" type="search" aria-label="搜索人物" placeholder="搜索姓名、字号或编号"></div><div id="list" class="grid"></div></section>';
   const input=document.querySelector('#search');
   input.value=search;
   const update=()=>{
     search=input.value.trim();
     const hits=people.filter(p=>[p.name,p.courtesy,p.id].some(s=>String(s).toLowerCase().includes(search.toLowerCase())));
-    document.querySelector('#list').innerHTML=cards(hits);
+    cardObserver?.disconnect();
+    const list=document.querySelector('#list');
+    list.innerHTML=cards(hits);
+    if(cardObserver) list.querySelectorAll('img[data-thumb]').forEach(img=>cardObserver.observe(img));
     document.querySelector('#count').textContent=hits.length+' 位人物';
   };
   input.addEventListener('input',update);update();
@@ -269,10 +286,8 @@ function detail(person, initial){
     const pack=await mediaReady();
     if(pack && detailPortrait.isConnected)downloadPdf(person,pack);
   };
-  mediaReady().then(pack=>{
-    if(!pack || !detailPortrait.isConnected) return;
-    detailPortrait.src=pack.portrait;
-  });
+  // Keep the lightweight portrait in view. Load the high-resolution pack only
+  // when the reader requests the original poster or A3 download.
   function reread(){
     const read = document.querySelector('#read');
     sceneObserver.disconnect();
@@ -358,6 +373,7 @@ function render(){
   sceneObserver.disconnect();
   const [page,id,extra]=route();
   const mode=page==='person'?'person/'+id:page;
+  if(mode!=='people') cardObserver?.disconnect();
   if(mode!==renderedMode){viewBox=null;selectedLocation='';selectedEvent='';renderedMode=mode;}
   document.querySelectorAll('nav a').forEach(a=>{
     if(a.hash==='#'+(page==='person'?'people':page))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');

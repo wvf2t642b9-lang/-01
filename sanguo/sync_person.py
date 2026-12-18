@@ -83,7 +83,7 @@ def sync(directory,pdf,archive,replace=False):
         if not portraits:
             raise ValueError('Missing portrait')
         portrait=Image.open(BytesIO(files.read(min(portraits,key=lambda name:('original' not in name,len(name))))))
-        person['thumb']=photograph(portrait,(275,420),78)
+        thumbnail=b64decode(photograph(portrait,(275,420),78).split(',',1)[1])
         large_portrait=photograph(portrait,(480,700),82)
         slug=person['slug']
         event_numbers=[event['n'] for event in person['events']]
@@ -102,6 +102,10 @@ def sync(directory,pdf,archive,replace=False):
         poster=rgb(page.get_pixmap(matrix=fitz.Matrix(2.25,2.25),alpha=False))
         pack=dict(portrait=large_portrait,poster=photograph(poster,(2250,1650),82),
                   pdf=printable(poster))
+    thumb_path=directory/'assets'/'thumbs'/f'{slug}.webp'
+    thumb_path.parent.mkdir(parents=True,exist_ok=True)
+    thumb_path.write_bytes(thumbnail)
+    person['thumb']=thumb_path.relative_to(directory).as_posix()
     scene_path=directory/'assets'/'chronology'/f'{slug}.json'
     scene_path.parent.mkdir(parents=True,exist_ok=True)
     scene_path.write_text(json.dumps(scenes,separators=(',',':'))+'\n')

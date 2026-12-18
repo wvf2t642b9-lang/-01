@@ -13,3 +13,5 @@ header{display:flex;align-items:center;justify-content:space-between;gap:10px;mi
 @media(max-width:730px){.hero h1{font-size:clamp(1.85rem,8.5vw,3.8rem)}}
 
 .entry .scene{width:384px;max-width:100%;height:auto;max-height:none;aspect-ratio:3/2}.entry .scene[hidden]{display:none}
+
+.card img{height:auto}.card img:not([src]){color:transparent;background:#26362e}
