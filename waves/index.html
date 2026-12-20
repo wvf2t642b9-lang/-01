@@ -1,0 +1,66 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>圆是怎样画出波的？｜正弦与余弦实验室</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f3ec;color:#182f38;font:16px/1.6 system-ui,"PingFang SC",sans-serif}main{max-width:1050px;margin:auto;padding:4vh 20px}header,nav,.row,.bar{display:flex;align-items:center;gap:12px}header,.bar{justify-content:space-between}small{font-weight:700;letter-spacing:2px;color:#44726b}h1{font-size:clamp(25px,4vw,39px);margin:4px 0 18px;letter-spacing:-1px}button{font:inherit;font-weight:600;border:0;border-radius:12px;cursor:pointer;color:inherit;background:#e5eae5;padding:9px 16px}button:hover{filter:brightness(.94)}nav button{flex:1;background:transparent;border:1px solid #cfd8d3}nav .on,#play{background:#153843;color:white}article{margin:15px 0;background:white;border:1px solid #dae1dc;border-radius:22px;padding:22px;box-shadow:0 9px 25px #203f4307}h2{font-size:21px;margin:0}p{margin:4px 0;color:#48616a}svg{display:block;width:100%;touch-action:none;user-select:none;cursor:crosshair;font:15px system-ui,sans-serif}input{accent-color:#14796e;min-width:0;flex:1;height:28px;cursor:pointer}output{font-weight:bold;font-variant-numeric:tabular-nums;min-width:48px;text-align:right}.bar{margin:10px 0}.bar button{flex:1;font-size:14px;padding:7px 0}.on{background:#cceee3}#note{background:#edf6f1;padding:13px 16px;border-radius:12px;font-weight:600}details{padding:14px 4px;border-bottom:1px solid #ced9d6}summary{font-weight:650;cursor:pointer}details p{padding:6px 0}#shift{display:none;background:#f3effc;border-radius:12px;padding:10px;margin:8px 0}#shift input{accent-color:#7455c5}b{color:#14796e}
+@media(max-width:680px){main{padding:14px 10px}article{padding:12px;margin:10px 0}nav,.row,.bar{gap:5px}button{font-size:14px;padding:9px 8px}h1{margin:0 0 10px}h2{font-size:18px}body{font-size:14px}#note{padding:9px}small{font-size:11px}svg{max-height:max(310px,56vh)}#play{min-width:68px}}
+</style>
+<main><header><small><a href="../" style="color:inherit">数学实验室</a>　/　正弦与余弦</small><small>半径 = 1</small></header><h1>圆是怎样画出波的？</h1>
+<nav><button>① 看上下</button><button>② 看左右</button><button>③ 叠一叠</button></nav>
+<article><h2 id="title"></h2><p id="intro"></p>
+<svg id="fig" role="img" aria-label="拖动金色圆点或曲线，改变角度"></svg>
+<div class="row" id="shift">紫线向右移<input type="range" min="0" max="180" value="0" aria-label="紫线右移角度" id="offset"><output id="delta"></output></div>
+<div class="row"><button id="play">▶ 播放</button><input aria-label="旋转角度" id="angle" type="range" min="0" max="360"><output id="deg"></output><button id="reset">回起点</button></div>
+<div class="bar" id="stops"></div><div id="note" aria-live="polite"></div></article>
+<small>再往前一步　/　随角度同步变化</small>
+<details><summary>为什么两个数的平方加起来总是 1？</summary><p>看第②步。水平距离和竖直距离是直角三角形的两条直角边，斜边就是半径。根据勾股定理，两个直角边的平方和等于半径的平方。即使坐标带负号，平方后也一样。</p><b id="py"></b></details>
+<details><summary>弧度怎么量？</summary><p>沿圆周走过的弧长，除以半径，就是弧度。走过一个半径那么长的弧，就是 1 弧度，约 57.3°。一整圈是 2π 弧度。</p><b id="rad"></b></details>
+<details><summary>正切为什么会断开？</summary><p>把半径所在的直线想成一条坡道。用竖直坐标除以水平坐标，得到坡度，也就是正切。试试下面三个角度，看看直线接近竖直时会发生什么。</p><div class="bar" id="tanBtns"></div><b id="tan"></b></details>
+</main>
+<script>
+const $=id=>document.getElementById(id),svg=$('fig'),tabs=[...document.querySelectorAll('nav button')],G='#008675',V='#7650c3',K='#193c46',L='#c7d5d7',A='#e79a18',r=Math.PI/180,S=x=>Math.sin(x*r),C=x=>Math.cos(x*r),fmt=x=>Number(x.toFixed(3))+'',card=[0,90,180,270,360];
+let a=52,m=0,d=0,playing=false,last=0,X,Y,W,O,H,R,drag='';
+function stop(){playing=false;$('play').textContent=a===360?'▶ 重播':'▶ 播放'}
+function set(x){a=Math.max(0,Math.min(360,Math.round(x)));stop();draw()}
+function mode(i){m=i;d=0;$('offset').value=0;tabs.forEach((t,j)=>t.className=i===j?'on':'');$('title').textContent=['只记小点的高度，会画出什么？','换一支笔，只记小点的左右位置。','两条波的形状一样吗？'][i];$('intro').textContent=['拖动金色小点。每转过一个角度，就把它相对圆心的高度记在图上。','圆心右边记正，左边记负。把紫色横线的读数竖着画到图上。','把紫线向右移，试着让两条线完全重合。移出画面的部分按周期补齐。'][i];$('shift').style.display=i===2?'flex':'none';set([52,135,45][i])}
+tabs.forEach((t,i)=>t.onclick=()=>mode(i));
+function buttons(id,angles){angles.forEach(x=>{let b=document.createElement('button');b.textContent=x+'°';b.onclick=()=>{if(id==='tanBtns')mode(1);set(x)};$(id).append(b)})}
+buttons('stops',card);buttons('tanBtns',[89,90,91]);
+function draw(){
+let mobile=innerWidth<=680,w=mobile?380:960,h=mobile?478:338;O=mobile?134:148;H=mobile?113:164;R=mobile?85:112;X=mobile?36:350;Y=mobile?349:H;W=w-X-28;
+let s='',u=C(a),v=S(a),px=O+R*u,py=H-R*v,bx=X+W*a/360,cy=Y-R*C(a-d);
+svg.setAttribute('viewBox','0 0 '+w+' '+h);
+function line(x,y,z,t,c=L,k=1,dash=''){s+='<line x1="'+x+'" y1="'+y+'" x2="'+z+'" y2="'+t+'" stroke="'+c+'" stroke-width="'+k+'" stroke-dasharray="'+dash+'" stroke-linecap="round"/>'}
+function dot(x,y,c,n=5){s+='<circle cx="'+x+'" cy="'+y+'" r="'+n+'" fill="'+c+'" stroke="white" stroke-width="2"/>'}
+function txt(x,y,t,c=K,weight=500,anchor='middle'){s+='<text x="'+x+'" y="'+y+'" fill="'+c+'" text-anchor="'+anchor+'" font-weight="'+weight+'">'+t+'</text>'}
+s+='<circle cx="'+O+'" cy="'+H+'" r="'+R+'" fill="#f2f8f6" stroke="#92b5b0" stroke-width="2"/>';
+line(O-R-10,H,O+R+10,H);line(O,H-R-8,O,H+R+8);
+if(m<2){line(px,py,px,H,G,4);if(m){line(O,H,px,H,V,5);
+let q=R*u;
+if(Math.abs(q)>1){s+='<path d="M '+px+' '+H+' Q '+px+' '+(H-q)+' '+O+' '+(H-q)+'" fill="none" stroke="'+V+'" stroke-width="1.8" stroke-dasharray="3 4"/>';dot(O,H-q,V,4);if(!mobile)line(O,H-q,bx,cy,V,1.3,'3 6')}
+}}
+line(O,H,px,py,K,1.7);dot(O,H,K,4);
+for(let j=0;j<=a;j+=2)line(O+R*C(j),H-R*S(j),O+R*C(Math.min(a,j+2)),H-R*S(Math.min(a,j+2)),A,3);
+if(mobile){txt(300,72,a+'°',K,750);txt(300,106,'上下  '+fmt(v),G,700);if(m)txt(300,134,m===2?'紫线  '+fmt(C(a-d)):'左右  '+fmt(u),V,700);if(m===2)txt(300,165,'紫线移 '+d+'°',V,500);txt(190,242,'转过的角度 →','#637c84')}
+else{txt(O,22,'转过 '+a+'°',K,700);txt(X+94,22,'上下 · 正弦  '+fmt(v),G,700);if(m)txt(X+W-125,22,m===2?'余弦右移 '+d+'°':'左右 · 余弦  '+fmt(u),V,700);txt(X+W/2,327,'转过的角度 →','#637c84')}
+for(let i of [-1,0,1]){line(X,Y-i*R,X+W,Y-i*R,i?L:'#8da3a9',i?1:1.5);txt(X-9,Y-i*R+5,i,K,500,'end')}
+for(let j of card){let x=X+W*j/360;line(x,Y-R,x,Y+R,L,1,'3 5');txt(x,Y+R+23,j+'°')}
+if(!mobile&&m===0)line(px,py,bx,py,G,1.4,'4 5');
+line(bx,Y-R-6,bx,Y+R+6,'#899da1',1.4,'3 4');
+function curve(f,c,end,dash=''){let p='';for(let j=0;j<=end;j++)p+=(j?'L':'M')+(X+j*W/360).toFixed(2)+' '+(Y-R*f(j)).toFixed(2);s+='<path d="'+p+'" fill="none" stroke="'+c+'" stroke-width="3.6" stroke-linecap="round" stroke-dasharray="'+dash+'"/>'}
+curve(S,G,m?360:a);if(m)curve(j=>C(j-d),V,m===2?360:a,m===2?'7 7':'');
+if(m===1)line(bx,Y,bx,cy,V,3);if(!m)line(bx,Y,bx,Y-R*v,G,3);
+if(m)dot(bx,cy,V,8);dot(bx,Y-R*v,G,6);dot(px,py,A,10);
+svg.innerHTML=s;$('angle').value=a;$('deg').value=a+'°';$('delta').value=d+'°';
+[...$('stops').children].forEach((b,i)=>b.className=card[i]===a?'on':'');
+let idx=card.indexOf(a);
+$('note').textContent=m===2?(d===90?'重合了！余弦比正弦早到波峰，正好早了四分之一圈（90°）。':d>90?'移过头了，往左退一点。':'看波峰。紫线的峰在 '+d+'°，绿线的峰在 90°。还差 '+(90-d)+'°。'):m===0?(['从最右边出发。小点和圆心一样高，正弦是 0。','到了最高点，正弦是 1。再转一点，曲线会往哪儿走？','转了半圈，高度回到 0。接下来会到圆心下方。','到了最低点，正弦是 −1。负号表示在圆心下方。','一圈画出一个完整的波。再转一圈，就会重复这个形状。'][idx]||'在这个圆上，竖直坐标叫正弦（sin）。现在小点在圆心'+(v>0?'上':'下')+'方，正弦约为 '+fmt(v)+'。'):('在这个圆上，水平坐标叫余弦（cos）。'+(['起点在最右边，所以余弦从 1 开始。','小点在正上方，左右没有偏移，余弦为 0。','到了最左边，余弦为 −1。','小点在正下方，余弦又回到 0。','回到最右边，余弦也回到 1。'][idx]||'小点在圆心'+(u>0?'右':'左')+'边，紫色读数为'+(u>0?'正，画在零线上方。':'负，画在零线下方。')));
+$('py').textContent=a+'° 时，sin² + cos² = '+fmt(v*v)+' + '+fmt(u*u)+' = 1（显示值取近似）';
+$('rad').textContent=a+'° '+(idx<0?'≈ '+fmt(a*r):'= '+['0','π/2','π','3π/2','2π'][idx])+' 弧度';
+$('tan').textContent=a+'° 时，'+(Math.abs(u)<1e-8?'水平坐标是 0，不能作除数，所以正切没有定义。':'正切约为 '+fmt(v/u)+'。')
+}
+$('angle').oninput=e=>set(+e.target.value);$('offset').oninput=e=>{d=+e.target.value;draw()};$('reset').onclick=()=>{d=0;$('offset').value=0;set(0)};
+$('play').onclick=()=>{if(playing)return stop();if(a===360)a=0;playing=true;last=performance.now();$('play').textContent='Ⅱ 暂停';requestAnimationFrame(tick)};
+function tick(t){if(!playing)return;let n=Math.floor((t-last)/35);if(n>0){last+=35*n;a=Math.min(360,a+n);draw()}if(a===360)stop();else requestAnimationFrame(tick)}
+function pos(e){return new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse())}
+function move(e){if(!drag)return;let {x,y}=pos(e);if(drag==='wave')return set((x-X)*360/W);let t=(Math.atan2(H-y,x-O)/r+360)%360;if(t>359.5||t<.5)t=a>180?360:0;set(t)}
+svg.onpointerdown=e=>{let {x,y}=pos(e);drag=Math.hypot(x-O,y-H)<R+26?'circle':'wave';svg.setPointerCapture(e.pointerId);move(e)};svg.onpointermove=move;svg.onlostpointercapture=()=>drag='';window.onresize=draw;mode(0)
+</script></html>
