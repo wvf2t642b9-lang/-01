@@ -1,204 +1,308 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>一个圆，看懂六个三角函数</title>
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>一个圆，看懂六个三角函数</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#081421;color:#eff6ff;font:16px/1.55 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;--mint:#56e8be;--dim:#a8bed2;--line:#2b4359}main{width:min(1180px,96%);margin:0 auto;padding:20px 0 48px}header,.row,.steps,.controls,.between{display:flex;align-items:center;gap:9px}header,.between{justify-content:space-between}a{color:var(--dim);text-decoration:none}header,small{color:var(--dim);font-size:14px}h1{font-size:clamp(22px,3.5vw,36px);margin:14px 0 18px;letter-spacing:1px}button{border:1px solid var(--line);background:#15283b;color:#e7f1fc;border-radius:11px;padding:10px 14px;cursor:pointer;font:inherit;touch-action:manipulation}button:hover{border-color:#80adc1}button:active{transform:scale(.98)}button:focus-visible{outline:2px solid white}.bright{background:var(--mint);color:#082720;border-color:transparent;font-weight:700}.steps{gap:6px;margin-bottom:12px}.steps button{flex:1;padding:10px 0;color:var(--dim)}button.sel{background:#1d4250;color:#8ef6d8;border-color:#50bda9}.layout{display:grid;grid-template-columns:1.23fr 1fr;gap:14px}.card{background:#0e1e30;border:1px solid #243b51;border-radius:20px;min-width:0}.canvas{padding:14px 18px;position:relative;display:flex;flex-direction:column;justify-content:center}.tools{display:flex;justify-content:space-between;align-items:center;color:var(--dim);gap:4px;font-size:14px}.tools button{font-size:13px;padding:5px 9px}svg{display:block;width:100%;height:auto;max-height:57vh;min-height:290px;touch-action:none;cursor:crosshair;user-select:none}svg text{font-family:system-ui,sans-serif;font-weight:600;paint-order:stroke;stroke:#0e1e30;stroke-width:5px;stroke-linejoin:round}input{accent-color:#ffc758;min-width:40px;flex:1;cursor:pointer;height:25px}output{color:#ffd378;font-weight:700;min-width:48px;text-align:right;font-size:19px}.angles{display:flex;gap:5px;margin:8px 0}.angles button{padding:6px 0;flex:1;font-size:14px}.lesson{padding:22px;display:flex;flex-direction:column}#counter{font-size:13px;color:var(--mint);letter-spacing:1px}#english{color:#aac1d7;font-size:14px;letter-spacing:.5px}h2{font-size:clamp(21px,2.4vw,28px);margin:9px 0}p{margin:5px 0 12px;color:#c6d7e6}#caption{font-size:17px;min-height:82px}#calc{border-left:3px solid var(--col);background:#091827;padding:13px 14px;border-radius:0 12px 12px 0;line-height:1.8;font-size:15px;color:#bdcfe0}#calc strong{font-size:20px;color:var(--col);display:block;font-variant-numeric:tabular-nums}#hint{font-size:14px;color:#b4ccde;margin:12px 0}.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:auto}.keys button{padding:8px 2px;font-size:13px;color:var(--c);border-top:2px solid var(--c)}.keys button.chosen{border-color:var(--c);background:#22394d;box-shadow:inset 0 0 0 1px var(--c)}.keys b{display:block;font-size:19px;font-variant-numeric:tabular-nums}.controls{margin-top:16px}.controls button{flex:1;padding:10px 5px;font-size:15px}#meter{height:3px;margin-top:13px;background:#294257;border-radius:5px;overflow:hidden}#bar{background:var(--mint);height:100%;width:0}#feedback{color:#ffdb86}#answers{flex-wrap:wrap;margin-bottom:6px}#warn{color:#ffd28a;font-size:14px}details{padding:14px 6px;border-bottom:1px solid var(--line);color:#c4d4e6}summary{cursor:pointer;color:#ecf4fd}footer{margin-top:20px}.quiet{font-size:14px;color:#adc0d5}
-@media(max-width:800px){main{padding:10px 0;width:96%}header{font-size:12px}h1{margin:6px 0 10px}.layout{grid-template-columns:1fr;gap:8px}.steps button{font-size:13px;padding:7px 0}.steps{gap:4px;margin-bottom:7px}.canvas{padding:8px 10px}.lesson{padding:13px}.tools{font-size:12px}svg{max-height:43svh;min-height:245px}.angles{margin:4px 0}.angles button{padding:4px 0}h2{margin:4px 0}#caption{font-size:15px;min-height:0;margin-bottom:7px}#calc{font-size:14px;padding:6px 10px}#calc strong{font-size:17px}#hint{margin:7px 0}.controls{margin-top:8px}.controls button{padding:8px 3px}.keys b{font-size:17px}.keys button{padding:5px 0}.lesson .controls{order:-2;margin:0 0 8px}.lesson #meter{order:-1;margin:0 0 7px}#counter{font-size:12px}}
-.mini{min-height:0;max-height:190px;width:100%;cursor:auto;touch-action:auto}.mini text{stroke-width:3px}#why{margin-top:12px;padding:16px 24px;min-height:130px;display:flow-root}#why h3{margin:0 0 5px;color:var(--mint)}#why p{margin-top:12px}#why b{font-size:17px}#why strong{font-size:19px}.angles button{font-size:14px}.keys small{font-size:12px}.keys button{font-size:14px}.keys{margin:0}.lesson{justify-content:center}#hint{margin:7px 0}#caption{min-height:0}.canvas{padding:12px}.angles{gap:3px}.angles button{min-width:0}.angles button.sel{font-weight:bold}.jump{display:block;text-align:center;color:#87f3d3;margin:3px auto;font-size:15px}#fig{max-height:62vh}#range{color:#ffda8a}
-@media(min-width:801px){.mini{float:left;width:36%;margin:-46px 22px 0 0}#why h3,#why b{display:block;margin-left:calc(36% + 22px)}}
-@media(max-width:800px){.angles button{font-size:12px}.keys button{font-size:12px}.canvas{padding:9px 5px}#fig{max-height:49svh}#why{padding:13px}#why strong{font-size:16px}#cue{font-size:13px!important}.tools{padding:0 5px}.controls{margin-top:0}}
-</style></head><body><main>
-<header><a id="home" href="../">‹ 数学实验室</a><span>几何探索　/　单位圆</span></header>
-<h1>一个圆，看懂六个三角函数</h1>
-<nav class="steps" id="tabs"></nav>
-<div class="layout"><section class="card canvas" id="board">
-<div class="tools"><span>拖动金色点 P · 半径 OP = 1</span><button id="range">↺ 转一整圈</button></div>
-<svg viewBox="0 0 540 470" id="fig" role="img" aria-label="可拖动的单位圆与相似三角形"></svg>
-<div id="cue" style="text-align:center;color:#fff1c5;font-size:15px"></div><div id="warn"></div><div class="row"><span>角度 θ</span><input type="range" min="0" max="360" value="30" aria-label="角度" id="angle"><output id="deg">30°</output></div><div class="angles" id="angles"></div><a class="jump" href="#derivation">这些角度的正弦、余弦怎么算？ ↓</a>
+*{box-sizing:border-box}html{color-scheme:dark;scroll-padding-top:10px}body{margin:0;color:#f1f6fc;background:#081421;font:16px/1.56 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;--line:#2a4055;--dim:#afc3d7;--mint:#65ebc7;--gold:#ffd279}main{width:min(1180px,96%);margin:auto;padding:19px 0 50px}button,input{font:inherit;color:inherit}button{border:1px solid var(--line);border-radius:10px;cursor:pointer;background:#172a40;padding:7px 13px;touch-action:manipulation}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}button:hover{border-color:#87a9c4}button:active{transform:scale(.985)}a{color:var(--dim);text-decoration:none}header,.line,.bar,.modes,.operate,.split,.choice{display:flex;align-items:center;gap:8px}.split,header,.bar{justify-content:space-between}header{color:var(--dim);font-size:14px}.bar{margin:12px 0 14px;flex-wrap:wrap}h1,h2,h3,p{margin:0}h1{font-size:clamp(24px,3vw,33px);letter-spacing:.4px}h2{font-size:21px}h3{font-size:17px}p{color:#c9d9e7}small,.sub{color:var(--dim);font-size:14px}.modes{gap:5px}.modes button,#tools button{font-size:14px}.modes [aria-pressed=true],.pick{color:var(--mint);background:#173c40;border-color:#458f85}#funcs{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:13px}.choice{justify-content:center;gap:7px;background:#101f31;color:#c1d1e2;padding:9px 4px;min-height:52px}.choice b{font-size:20px;line-height:1.2}.choice span{font-size:15px}.choice i{font-style:normal;font-size:13px;line-height:16px;text-align:center;height:18px;width:18px;border:1px solid #57718a;border-radius:50%}.multi .choice i{border-radius:5px}.choice[aria-pressed=true]{border-color:var(--c);color:var(--c);background:color-mix(in srgb,var(--c) 10%,#0d1e2f)}.choice[aria-pressed=true] i{background:var(--c);border-color:var(--c);color:#102437;font-weight:800}.layout{display:grid;grid-template-columns:1.06fr 1fr;gap:14px;align-items:start}.card{background:#0e1e30;border:1px solid #243b51;border-radius:18px;padding:18px;min-width:0}.canvas{position:sticky;top:8px;padding:14px 17px}.canvas .split{font-size:14px;color:var(--dim)}#spin{color:var(--gold)}#tools{display:flex;gap:6px}#tools button{padding:5px 10px}svg{display:block;width:100%;user-select:none}#fig{max-height:clamp(318px,49vh,454px);touch-action:none;cursor:crosshair}svg text{font-family:system-ui,"PingFang SC",sans-serif;font-weight:600;paint-order:stroke;stroke:#0e1e30;stroke-width:4px;stroke-linejoin:round}#legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;font-variant-numeric:tabular-nums}.legendItem{display:flex;gap:7px;justify-content:space-between;align-items:center;border-radius:8px;padding:7px 10px;background:#091725;border-left:4px solid currentColor;font-size:15px}.legendItem:only-child{grid-column:1/-1;font-size:17px}.legendItem b{font-weight:600}.legendItem span{color:#d9e8f5}.legendItem strong{white-space:nowrap}.operate{margin:12px 0 9px}.operate button{width:38px;height:36px;padding:0;font-size:20px}input[type=range]{accent-color:var(--gold);flex:1;min-width:30px;cursor:pointer;height:32px}#deg{background:#091624;border-radius:7px;font-size:19px;color:var(--gold);font-weight:650;white-space:nowrap;padding-right:7px}#degree{background:none;color:inherit;width:51px;border:none;text-align:right;padding:4px 0;appearance:textfield;-moz-appearance:textfield}#degree::-webkit-inner-spin-button,#degree::-webkit-outer-spin-button{-webkit-appearance:none}.angles{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}.angles button{padding:6px 0;font-size:14px}#status{font-size:13px;color:var(--dim);padding-top:8px}.warn{color:var(--gold)!important}.explain{display:grid;gap:12px;min-width:0}.eyebrow{font-size:13px;letter-spacing:1px;color:var(--mint);font-weight:650}.formula{padding:13px 0 0}.formula+.formula{border-top:1px solid var(--line);margin-top:15px}.formula h2{color:var(--c);font-size:21px}.formula h2 span{font-size:14px;color:var(--dim);font-weight:400;margin-left:10px}.formula p{margin:5px 0;font-size:15px}.math{background:#091724;padding:11px 14px;border-radius:10px;margin-top:9px;border-left:3px solid var(--c);font-variant-numeric:tabular-nums}.math strong{font-size:19px;display:block;color:var(--c)}.math span{color:#bed1e1;font-size:15px}.formula button{font-size:13px;padding:4px 9px}.proof h2{margin:7px 0}.proof p{font-size:15px;margin-top:6px}.proof svg{max-height:162px}.proof li{margin:5px 0}.proof ol{padding-left:22px;margin:5px 0;color:#cbddea}.proof li::marker{color:var(--gold)}#special{display:flex;gap:5px}#special button{font-size:14px;padding:5px 9px}.res{border-top:1px solid var(--line);margin-top:11px;padding-top:7px;font-size:17px}.subsection{margin-top:14px}table{border-collapse:collapse;width:100%;text-align:center;font-size:16px;font-variant-numeric:tabular-nums}td,th{padding:8px 2px;border-bottom:1px solid var(--line)}th button{padding:4px 10px;font-size:14px}tr:last-child td,tr:last-child th{border-bottom:none}.tablebox{overflow:auto;margin-top:10px}.highlight{background:#172f42}.practice{margin:14px 0}.practice .line{margin-top:11px;flex-wrap:wrap}#feedback{margin-top:8px;color:var(--gold)}#test{font-size:17px;margin-top:10px}footer{margin:18px 0 8px;display:flex;justify-content:space-between;gap:12px;font-size:14px}#quick{display:none}#inlineRule{display:none}#status{min-height:29px}
+.choice[aria-pressed=true]{box-shadow:inset 0 -2px var(--c)}.tablebox th{font-weight:600}
+@media(max-width:780px){#inlineRule:not(:empty){display:block;color:#c4d7e7;font-size:14px;text-align:center;margin-top:6px}#status{min-height:26px}.legendItem b{white-space:nowrap}}#reset{background:none;border:0;padding:0;color:var(--dim)}.miniBtn{background:none;color:var(--mint);padding:4px 9px;font-size:14px}#what{margin-top:7px;font-size:15px}details{margin-top:12px}summary{cursor:pointer;color:var(--mint);font-size:15px}details p{font-size:15px;margin-top:6px}.rule{display:block;color:#e1edf8;margin-top:8px}
+@media(max-width:990px){.choice b{font-size:17px}.choice{gap:5px}.choice span{font-size:14px}.canvas{padding:10px}.legendItem{font-size:13px;gap:4px;padding:6px}.angles button{font-size:13px}.card{padding:13px}.layout{gap:10px}.canvas .split{font-size:12px}#tools button{font-size:13px;padding:5px 7px}.formula p{font-size:14px}.proof .split{flex-wrap:wrap}.modes button{padding:6px 10px}}
+@media(max-width:780px){main{width:min(96%,580px);padding:10px 0}.layout{grid-template-columns:1fr}.canvas{position:static;padding:10px}.bar{margin:7px 0 9px;gap:7px}header{font-size:12px}h1{font-size:23px}.modes{width:100%}.modes button{flex:1;font-size:14px;padding:6px 3px}#funcs{grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:8px}.choice{min-height:39px;padding:6px 2px}.choice i{width:15px;height:15px;font-size:11px;line-height:13px}#fig{max-height:clamp(244px,38svh,385px)}.angles{gap:3px}.angles button{font-size:12px;padding:7px 0}.operate{margin:7px 0}.legendItem:only-child{font-size:15px}.legendItem{font-size:12px;gap:3px}#status{font-size:12px}#tools button{padding:5px 7px;font-size:12px}#quick{display:flex;justify-content:space-between;margin:9px 0 1px;font-size:13px}#quick a{color:var(--mint)}table{font-size:13px}th button{font-size:13px;padding:4px 7px}.explain{gap:9px}.subsection .split{flex-wrap:wrap}h2{font-size:19px}footer{font-size:13px}.math{padding:9px}.math strong{font-size:17px}.proof li{font-size:15px}}
+@media(max-width:370px){.choice span{font-size:12px}.choice b{font-size:15px}.choice{gap:4px}.canvas{padding:8px}.legendItem span{font-size:11px}.canvas .split{font-size:11px}.angles button{font-size:11px}.operate{gap:4px}.angles{gap:2px}#tools button{padding:5px}.legendItem{padding:5px 3px}}
+@media(max-height:760px){.canvas{position:static}}
+</style></head>
+<body><main>
+<header><a href="../">‹ 数学实验室</a><button id="reset">恢复初始状态 ↺</button></header>
+<div class="bar"><h1>一个圆，看懂六个三角函数</h1><div class="modes" role="group" aria-label="显示方式"><button id="one" aria-pressed="true">单选学习</button><button id="many" aria-pressed="false">多选对比</button><button id="all">全选</button><button id="none">清空</button></div></div>
+<nav id="funcs" aria-label="选择要显示的函数"></nav>
+<div class="layout">
+<section class="card canvas" id="board">
+<div class="split"><span>拖动金色点 P　半径 OP = 1</span><div id="tools"><button id="fit" hidden>适应交点</button><button id="spin">↺ 转一整圈</button></div></div>
+<svg id="fig" viewBox="0 0 500 424" aria-label="单位圆与选中函数对应的线段" role="img"></svg>
+<div id="legend"></div><div id="inlineRule"></div>
+<div class="operate"><label id="deg"><input id="degree" type="number" min="0" max="360" step="1" inputmode="numeric" aria-label="输入角度">°</label><button id="minus" aria-label="减少一度">−</button><input id="angle" type="range" min="0" max="360" value="30" aria-label="旋转角度"><button id="plus" aria-label="增加一度">+</button></div>
+<div id="angles" class="angles"></div>
+<p id="status"></p>
+<div id="quick"><a href="#work">看计算步骤 ↓</a><a href="#proof">看特殊角推导 ↓</a><a href="#sheet">查表 ↓</a></div>
 </section>
-<section class="card lesson" aria-label="逐步讲解">
-<div class="between"><span id="counter"></span><span id="english"></span></div>
-<h2 id="heading"></h2><p id="caption"></p><div id="calc"></div><div id="hint"></div>
-<div class="row" id="answers"></div><p id="feedback"></p>
-<div id="keys" class="keys"></div>
-<div class="controls"><button id="prev">上一步</button><button class="bright" id="play">▶ 连续讲解</button><button id="next">下一步</button></div><div id="meter"><div id="bar"></div></div>
-</section></div>
-<section class="card" id="derivation" style="margin-top:12px;padding:10px"><div class="between"><b>特殊角推导</b><a href="#board">回到圆上 ↑</a></div><div id="special" class="angles"></div><div id="why"></div></section><footer><details><summary>记不住六个名字？只记哪条边是 1</summary><p>从角 θ 看，横着的是邻边，竖着的是对边。把三角形等比例放大或缩小，同一个角的边长比始终不变。右边的切线只在 A 点碰到圆，上面的切线只在 B 点碰到圆。</p><p>斜边为 1，竖边是正弦，横边是余弦。<br>横边为 1，竖边是正切，斜边是正割。<br>竖边为 1，横边是余切，斜边是余割。</p><p>把分子和分母换个位置，就得到三对倒数。在两者都有定义时，sin × csc = cos × sec = tan × cot = 1。</p></details>
-<details><summary>转过 90° 后，长度怎么会变成负数？</summary><p>线段长度始终非负。函数还记录方向。横向向右为正，竖向向上为正，斜向沿 OP 为正，沿反方向为负。试试 120°，P 在左上方，余弦为负，正弦为正。延长整条直线，右侧切线的交点 T 会落在 OP 的反向延长线上，所以正割也为负。</p></details>
-<details><summary>为什么有时找不到交点？</summary><p>90° 和 270° 时，直线 OP 与右切线平行，正切、正割没有定义。0°、180° 和 360° 时，直线 OP 与上切线平行，余切、余割没有定义。接近平行时，交点可以非常远。画面中的箭头表示这条线还会继续延伸。</p></details>
-<p class="quiet" id="waves"><a href="../waves/">接着试一试　把正弦和余弦画成波 →</a></p></footer>
+<div class="explain">
+<section id="work" class="card"><div class="split"><span class="eyebrow">01　看图计算</span><button class="miniBtn" id="guide">▷ 分步演示</button></div><div id="what"></div><div id="formula"></div></section>
+<section class="card proof" id="proof"><div class="split"><span class="eyebrow">02　特殊角推导</span><div id="special"></div></div><div id="why"></div></section>
+</div></div>
+<section class="card subsection" id="sheet"><div class="split"><h2>特殊角速查</h2><span class="sub">只列已选函数 · 点角度回到圆上</span></div><div class="tablebox" id="table"></div><details><summary>换到其他象限，正负号怎么判断？</summary><p>先看 P 的位置。向右为正，向左为负，向上为正，向下为负。斜线从 O 沿 OP 量是正，朝反方向量是负。线段的长度本身没有负号。</p><p>例如 150° 与负横轴夹 30°，P 在左上方。因此横坐标是 −√3/2，纵坐标是 1/2。把两个带符号的坐标代入所选公式即可。</p></details></section>
+<section class="card practice"><div class="split"><h2>试一试</h2><button id="another" class="miniBtn">换一题</button></div><p id="test"></p><div id="choices" class="line"></div><div id="feedback" role="status"></div></section>
+<footer><a href="#funcs">↑ 返回函数选择</a><a href="../waves/">下一课 · 圆怎样画出波？ →</a></footer>
 </main>
 <script>
-const $=id=>document.getElementById(id),fig=$('fig'),pi=Math.PI,D=pi/180,gold='#ffce69',white='#edf6ff',muted='#8aa5bd',bg='#0e1e30';
-if(location.protocol==='file:'){$('home').removeAttribute('href');$('waves').hidden=true}
-const names=['正弦','余弦','正切','余切','正割','余割'],en=['Sine','Cosine','Tangent','Cotangent','Secant','Cosecant'],sym=['sin','cos','tan','cot','sec','csc'],clr=['#50eec1','#bea2ff','#67c8ff','#ffa67b','#ffe279','#ff91c0'],order=[0,1,2,4,3,5],rat=['对边 ÷ 斜边','邻边 ÷ 斜边','对边 ÷ 邻边','邻边 ÷ 对边','斜边 ÷ 邻边','斜边 ÷ 对边'],seg=['HP','OH','AT','BU','OT','OU'];
-const data=[
-[-1,'先看一个会变的直角三角形','从圆心 O 向右量出角 θ。把圆上的 P 垂直落到横轴，落脚点叫 H。拖动 P，看看三角形的哪条边始终不变。','OP 是半径，也是斜边。我们把它的长度定为 1。'],
-[0,'正弦　小点有多高？','只看绿色的竖边 HP。正弦是对边除以斜边。这里斜边恰好是 1，所以竖边有多长，正弦就是多少。','试试 30°，高度只有半个半径。下方的特殊角推导会告诉你为什么。'],
-[1,'余弦　小点有多靠右？','沿着 P 向下找到 H。紫色的横边 OH 就是这个角的邻边。把邻边除以 1，得到余弦。','从 30° 拖到 60°。竖边变长了，横边却变短了。'],
-[2,'正切　向右走 1，要升多高？','在圆的最右端 A 画一条竖直切线。角度不变，放大三角形，直到横边 OA 变成 1。斜边与切线交于 T，蓝色的 AT 就是正切。','角度没变，竖边与横边的比也没变。试试 45°，走 1 正好升 1。'],
-[4,'正割　沿斜坡要走多远？','还是刚才的三角形 OAT。横边 OA 仍然是 1。这次沿斜坡从 O 走到 T，金色量线标出的整段 OT 就是正割。','只量 PT 会少算一个半径。试试 60°，OT 正好是 2。'],
-[3,'余切　要升高 1，得走多远？','换到圆的最高点 B，画一条水平切线。让原来的三角形等比例变到高度为 1，斜边所在直线与上切线交于 U。横向距离 BU 就是余切。','从 U 向下看虚线。新三角形的底边和 BU 一样长。试试 30° 和 60°。'],
-[5,'余割　升高 1，斜坡有多长？','保留上切线和交点 U。从 O 沿着斜坡走到 U，粉色量线标出的整段 OU 就是余割。它和余切共用同一个终点。','试试 30°。原来的高度是 0.5，要升高到 1，斜边也要变成原来的两倍。'],
-[-1,'六个函数，三种量法','看三个终点。到 P 时斜边是 1，到 T 时横边是 1，到 U 时竖边是 1。每次再读出另两条边，就得到六个数。','正割 OT 与余割 OU 在同一直线上。金色和粉色的量线向两侧错开，短刻度指向真实端点。'],
-[-1,'轮到你来找','', '先看图，再选择。答完可以继续拖动验证。']
-];
-let a=30,i=7,full=false,playing=false,start=0,anim=1,stamp=0,token=0,quiz=0,locked=false;
-let c,s,v;const zero=x=>Math.abs(x)<1e-9?0:x,fmt=x=>x===null?'无定义':String(+x.toFixed(3)).replace('-','−'),calc=()=>{c=zero(Math.cos(a*D));s=zero(Math.sin(a*D));v=[s,c,c?s/c:null,s?c/s:null,c?1/c:null,s?1/s:null]};
-const btn=(parent,label,fn)=>{let b=document.createElement('button');b.textContent=label;b.onclick=fn;$(parent).appendChild(b);return b};
-const groups=[0,1,3,5,7,8],tabs=['起点','圆内','右切线','上切线','总览','挑战'].map((x,j)=>btn('tabs',x,()=>go(groups[j])));
-const keys=order.map(n=>{let b=btn('keys','',()=>go(order.indexOf(n)+1));b.style.setProperty('--c',clr[n]);return b});
-function angles(){ $('angles').innerHTML='';for(let x of [0,30,45,60,90,180,270,360])btn('angles',x+'°',()=>change(x));$('angle').max=360;halt()}
-let positions=new Map(),ox,oy,unit,spinning=false,spinID=0;
-const radicals={0:['0','1','0',null,'1',null],30:['1/2','√3/2','√3/3','√3','2√3/3','2'],45:['√2/2','√2/2','1','1','√2','√2'],60:['√3/2','1/2','√3','√3/3','2','2√3/3'],90:['1','0',null,'0',null,'1']};
-function ref(){return Math.min(a%180,180-a%180)}
-function exact(k){let w=radicals[ref()];return v[k]===null?'无定义':w?(v[k]<0?'−':'')+w[k]:fmt(v[k])}
-function draw(){
-calc();let n=i===8?questions[quiz][1]:data[i][0],all=i===7,rt=n===2||n===4,up=n===3||n===5,t=v[2],u=v[3];
-let cap=x=>Math.max(-2.3,Math.min(2.3,x)),S=cap(t),C=cap(u),lo=Math.min(-1,C),hi=Math.max(1,C),top=Math.max(1,S),bot=Math.min(-1,S);
-unit=Math.min(420/(hi-lo),345/(top-bot),156);ox=270-unit*(hi+lo)/2;oy=234+unit*(top+bot)/2;
-const point=(x,y)=>[ox+x*unit,oy-y*unit],O=point(0,0),P=point(c,s),H=point(c,0),A=point(1,0),B=point(0,1),T=point(1,S),U=point(C,1),mix=(p,q,f=.5)=>p.map((x,j)=>x+(q[j]-x)*f),add=(p,x,y)=>[p[0]+x,p[1]+y];
-let leaders=[];let out='',boxes=[],avoid=[],segs=[],focus=n;
-function line(p,q,color,w=2,dash='',alpha=1){out+='<line x1="'+p[0]+'" y1="'+p[1]+'" x2="'+q[0]+'" y2="'+q[1]+'" stroke="'+color+'" stroke-width="'+w+'" stroke-linecap="round" stroke-dasharray="'+dash+'" opacity="'+alpha+'"/>'}
-function dot(p,color,r=5){out+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+r+'" fill="'+color+'" stroke="'+bg+'" stroke-width="2"/>'}
-function txt(p,str,col,size=18){out+='<text x="'+p[0]+'" y="'+(p[1]+size*.35)+'" text-anchor="middle" font-size="'+size+'" fill="'+col+'">'+str+'</text>'}
-function path(ps,color,fill='none',w=2){out+='<polyline points="'+ps.map(x=>x.join(',')).join(' ')+'" fill="'+fill+'" stroke="'+color+'" stroke-width="'+w+'"/>'}
-for(let j=-7;j<=7;j++){let [x,y]=point(j/2,j/2);line([x,9],[x,461],'#182e43',1);line([7,y],[533,y],'#182e43',1)}
-line([8,oy],[532,oy],'#7392ae');line([ox,8],[ox,462],'#7392ae');txt([521,oy+19],'x',muted,16);txt([ox-16,15],'y',muted,16);
-out+='<circle cx="'+ox+'" cy="'+oy+'" r="'+unit+'" fill="#3c84ab" fill-opacity=".055" stroke="#86a4b9" stroke-width="2.4"/>';
-line([A[0],10],[A[0],460],clr[2],2,'6 7',.68);line([9,B[1]],[531,B[1]],clr[3],2,'6 7',.68);
-line(point(-7*c,-7*s),point(7*c,7*s),'#55718e',1.8,'6 6');
-path([O,H,P,O],'#72b7c9','#59ebbc16',1);
-if(n>=0&&a>0&&a<90&&(rt||up)&&Math.abs(v[n])<3.3){
- let f=1+((rt?1/c:1/s)-1)*anim,Q=point(c*f,s*f),F=point(c*f,0);
- path([O,F,Q,O],clr[n],clr[n]+'1c',2);if(up)line(Q,point(0,s*f),clr[3],3);
+'use strict';
+const $=id=>document.getElementById(id),fig=$('fig'),pi=Math.PI,D=pi/180,G='#55e6b0',V='#c0a5ff',gold='#ffd16f',white='#edf6ff',muted='#9cb3c9',bg='#0e1e30';
+const sym=['sin','cos','tan','cot','sec','csc'],names=['正弦','余弦','正切','余切','正割','余割'],en=['Sine','Cosine','Tangent','Cotangent','Secant','Cosecant'],color=[G,V,'#69ccff','#ffa278','#ffe488','#ff92c2'],seg=['HP','OH','AT','BU','OT','OU'],ratio=['对边 ÷ 斜边','邻边 ÷ 斜边','对边 ÷ 邻边','邻边 ÷ 对边','斜边 ÷ 邻边','斜边 ÷ 对边'],expr=['y ÷ 1','x ÷ 1','y ÷ x','x ÷ y','1 ÷ x','1 ÷ y'];
+const exacts={0:['0','1','0',null,'1',null],30:['1/2','√3/2','√3/3','√3','2√3/3','2'],45:['√2/2','√2/2','1','1','√2','√2'],60:['√3/2','1/2','√3','√3/3','2','2√3/3'],90:['1','0',null,'0',null,'1']};
+const clean=x=>Math.abs(x)<1e-10?0:x,fmt=x=>x===null?'无定义':(''+Number(x.toFixed(4))).replace('-','−'),ref=a=>Math.min(a%180,180-a%180);
+function values(a){
+ const x=clean(Math.cos(a*D)),y=clean(Math.sin(a*D)),v=[y,x,x?y/x:null,y?x/y:null,x?1/x:null,y?1/y:null],r=ref(a),w=exacts[r],label=v.map((n,k)=>n===null?'无定义':w?(n<0?'−':'')+w[k]:fmt(n));
+ return {a,x,y,v,r,w,label}
 }
-if(a){let arc=[];for(let j=0;j<=a;j+=1)arc.push(point(.235*Math.cos(j*D),.235*Math.sin(j*D)));path(arc,gold,'none',2.5)}
-line(O,P,white,3.5);
-function segment(k,p,q){segs[k]=[p,q];let w=k===focus?8:5;line(p,q,clr[k],w,'',focus<0||focus===k?1:.7);for(let j=0;j<=12;j++)avoid.push(mix(p,q,j/12))}
-if(t!==null)segment(2,A,T);if(u!==null)segment(3,B,U);segment(1,O,H);segment(0,H,P);
-if(Math.abs(c*unit)>22&&Math.abs(s*unit)>22)path([add(H,-10*Math.sign(c),0),add(H,-10*Math.sign(c),-10*Math.sign(s)),add(H,0,-10*Math.sign(s))],white,'none',1.5);
-function measure(k,end,side){
- let dx=s*side,dy=c*side,move=(p,l)=>add(p,dx*l,dy*l),l=16;
- let far=Math.abs(k===4?t:u)>2.3;
- if(far){let z=move(end,l),f=Math.sign(v[k]);for(let h of [-1,1])line(z,add(z,-f*10*c+h*5*s,f*10*s+h*5*c),clr[k],3)}
- for(let p of far?[O]:[O,end]){line(p,move(p,l+6),clr[k],1.6,'3 3');line(move(p,l-5),move(p,l+5),clr[k],2.6)}
- segment(k,move(O,l),move(end,l));if(n===k)line(O,end,clr[k],3,'7 6')
-}
-if(t!==null)measure(4,Math.abs(t)>2.3?point(S/t,S):T,1);if(u!==null)measure(5,Math.abs(u)>2.3?point(C,C/u):U,-1);
-let pts=[[O,'O',white,-1,1],[P,'P',gold,-1,-1],[H,'H',clr[1],0,s<0?-1:1],[A,'A',clr[2],1,t<0?-1:1],[B,'B',clr[3],u<0?1:-1,-1]];
-if(t!==null)pts.push([T,Math.abs(t)>2.3?(t>0?'↑T':'↓T'):'T',clr[2],1,-1]);if(u!==null)pts.push([U,Math.abs(u)>2.3?(u>0?'U→':'←U'):'U',clr[3],1,-1]);
-let merged=[];for(let z of pts){let twin=merged.find(y=>Math.hypot(y[0][0]-z[0][0],y[0][1]-z[0][1])<.01);if(twin)twin[1]+='='+z[1];else merged.push(z)}
-function free(x,y,w,h){return x>w+4&&x<536-w&&y>h+3&&y<467-h&&!boxes.some(b=>Math.abs(x-b[0])<w+b[2]+3&&Math.abs(y-b[1])<h+b[3]+3)}
-for(let [p,l,col] of merged){boxes.push([...p,8,8]);dot(p,col,l.includes('P')?10:5)}
-function place(p,dx,dy,w,h,tag=false){
- let code=[a,...p,dx,dy,w,h].join(':');if(positions.has(code)){let hit=positions.get(code);boxes.push([...hit,w,h]);return hit}let best=1e9,r,base=Math.atan2(dy,dx);
- for(let j=0;j<24;j++){let phi=base+j*Math.PI/12,x=Math.cos(phi),y=Math.sin(phi),b=Math.min((w+10)/Math.abs(x),(h+10)/Math.abs(y));
- for(let dist=b;dist<220;dist+=10){let a=p[0]+x*dist,d=p[1]+y*dist,cost=dist+(1-Math.cos(phi-base))*(tag?42:12);
- if(cost>=best)break;if(!free(a,d,w,h))continue;
- if(tag)cost+=avoid.some(z=>Math.abs(a-z[0])<w+3&&Math.abs(d-z[1])<h+3)?90:0;
- if(tag){
- let hit=false;
- for(let j=1;j<11;j++){let xx=p[0]+(a-p[0])*j/11,yy=p[1]+(d-p[1])*j/11;
- if(boxes.some(b=>b[2]>=10&&Math.abs(b[0]-xx)<b[2]+2&&Math.abs(b[1]-yy)<b[3]+2)){hit=true;break}}
- if(hit)cost+=350;
- if(leaders.some(z=>Math.abs(z[0]-a)<w+3&&Math.abs(z[1]-d)<h+3))cost+=350
-}
-if(cost<best){best=cost;r=[a,d]}}
+const ang=[0,30,45,60,90,180,270,360];
+let a=30,selected=[0],multi=false,focus=0,fit=false,stage=-1,frame=0,drag=false;
+function button(id,t,fn){const b=document.createElement('button');b.textContent=t;b.onclick=fn;$(id).appendChild(b);return b}
+const buttons=sym.map((s,k)=>{let b=button('funcs','',()=>choose(k));b.className='choice';b.style.setProperty('--c',color[k]);b.innerHTML='<i aria-hidden="true"></i><b>'+s+'</b><span>'+names[k]+'</span>';return b});
+for(let x of ang)button('angles',x+'°',()=>setAngle(x));
+for(let x of [30,45,60,90])button('special',x+'°',()=>setAngle(x));
+function stop(){cancelAnimationFrame(frame);frame=0;stage=-1;$('spin').textContent='↺ 转一整圈';$('guide').textContent='▷ 分步演示'}
+function setAngle(x){stop();a=Math.max(0,Math.min(360,Math.round(x)));render()}
+function configure(list,isMulti,k){stop();selected=list.slice().sort((a,b)=>a-b);multi=isMulti;focus=selected.includes(k)?k:selected[0];fit=false;render();newQuestion()}
+function choose(k){let list=multi?(selected.includes(k)?selected.filter(j=>j!==k):selected.concat(k)):[k];configure(list,multi,k)}
+$('one').onclick=()=>configure([focus??0],false,focus??0);
+$('many').onclick=()=>configure(selected,true,focus);
+$('all').onclick=()=>configure([0,1,2,3,4,5],true,focus??0);
+$('none').onclick=()=>configure([],multi);
+$('reset').onclick=()=>{a=30;configure([0],false,0)};
+$('fit').onclick=()=>{stop();fit=!fit;render()};
+$('angle').oninput=e=>setAngle(+e.target.value);
+$('degree').onchange=e=>{setAngle(e.target.value===''?a:+e.target.value);e.target.value=a};
+$('degree').onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
+$('degree').onfocus=e=>{stop();e.target.select()};
+$('minus').onclick=()=>setAngle(a===0?359:a-1);$('plus').onclick=()=>setAngle(a===360?1:a+1);
+const has=k=>selected.includes(k);
+function graph(m){
+ const {x,y,v}=m,inside=has(0)||has(1),right=has(2)||has(4),upper=has(3)||has(5),outer=right||upper,ox=250,oy=212;
+ const max=Math.max(1,right?Math.abs(v[2]):0,upper?Math.abs(v[3]):0),R=!outer?165:fit?Math.min(100,172/max):100;
+ const xy=(x,y)=>[ox+x*R,oy-y*R],add=(p,x,y)=>[p[0]+x,p[1]+y],mix=(p,q,t)=>[p[0]+t*(q[0]-p[0]),p[1]+t*(q[1]-p[1])];
+ const O=xy(0,0),P=xy(x,y),H=xy(x,0),A=xy(1,0),B=xy(0,1),T=xy(1,v[2]),U=xy(v[3],1);
+ let art='',pts=[],avoid=[],far=[],undefinedAt=[],show=stage===-1?1:stage;
+ function line(p,q,col,w=2,dash='',alpha=1){art+='<line x1="'+p[0]+'" y1="'+p[1]+'" x2="'+q[0]+'" y2="'+q[1]+'" stroke="'+col+'" stroke-width="'+w+'" stroke-linecap="round" stroke-dasharray="'+dash+'" opacity="'+alpha+'"/>'}
+ function dot(p,col,r=5){art+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+r+'" fill="'+col+'" stroke="'+bg+'" stroke-width="2"/>'}
+ function txt(p,t,col=white,size=19){art+='<text x="'+p[0]+'" y="'+(p[1]+size*.34)+'" text-anchor="middle" fill="'+col+'" font-size="'+size+'">'+t+'</text>'}
+ function poly(ps,fill,stroke='none',w=2){art+='<polyline points="'+ps.map(p=>p.join(',')).join(' ')+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+w+'"/>'}
+ function pin(p,t,col,dx,dy){let u=pts.find(z=>Math.hypot(z.p[0]-p[0],z.p[1]-p[1])<.01);if(u)u.t+='='+t;else pts.push({p,t,col,dx,dy})}
+ function tip(p,q,col){let d=Math.atan2(q[1]-p[1],q[0]-p[0]);for(let k of [-.52,.52])line(q,add(q,-10*Math.cos(d+k),-10*Math.sin(d+k)),col,3)}
+ function mark(k,p,q){if(!has(k))return;art+='<g data-segment="'+sym[k]+'">';let z=mix(p,q,show);line(p,z,color[k],6.5);for(let j=1;j<9;j++)avoid.push(mix(p,z,j/9));art+='</g>'}
+ function corner(p,dx,dy){poly([add(p,dx,0),add(p,dx,dy),add(p,0,dy)],'none',muted,1.5)}
+ const end=(q)=>mix(O,q,Math.min(1,209/Math.abs(q[0]-ox),173/Math.abs(q[1]-oy)));
+ for(let j=-5;j<=5;j++)if(j){line([ox+50*j,8],[ox+50*j,416],'#162c40',1);line([7,oy+50*j],[493,oy+50*j],'#162c40',1)}
+ line([12,oy],[486,oy],'#6c899e',1.8);line([ox,411],[ox,13],'#6c899e',1.8);
+ tip(O,[486,oy],'#6c899e');tip(O,[ox,13],'#6c899e');txt([482,oy+19],'x',muted,16);txt([ox-17,15],'y',muted,16);
+ art+='<circle cx="250" cy="212" r="'+R+'" fill="#143047" fill-opacity=".3" stroke="#7c9ab2" stroke-width="2.4"/>';
+ if(R>40)for(let j=0;j<360;j+=15){let p=xy(Math.cos(j*D),Math.sin(j*D));line(mix(O,p,1-5/R),p,muted,j%90===0?2.5:1.2)}
+ if(inside){poly([O,H,P,O],'#18384d');line(O,H,'#8fa9bd',2,'5 5');line(H,P,'#8fa9bd',2,'5 5');if(R*Math.min(Math.abs(x),Math.abs(y))>18)corner(H,-10*Math.sign(x),-10*Math.sign(y))}
+ if(right)line([A[0],14],[A[0],410],'#7b98b3',2,'7 6');
+ if(upper)line([12,B[1]],[488,B[1]],'#7b98b3',2,'7 6');
+ if(outer&&((right&&x===0)||(upper&&y===0)))line(xy(-x*300/R,-y*300/R),xy(x*300/R,y*300/R),'#a1b5c8',2,'6 5');
+ const extensions=[];
+ for(const [on,k,h,q,p,name] of [[right,2,4,T,A,'T'],[upper,3,5,U,B,'U']]){
+  if(!on)continue;
+  if(v[k]===null){undefinedAt.push(name);continue}
+  let out=Math.abs(v[k])*R>(k===2?173:209),z=end(q);
+  line(O,z,'#a4b9cf',2.4,'6 5');line(p,z,'#8fa8bd',2);
+  if(Math.abs(v[k])*R>18&&R>18){if(k===2)corner(A,-9,-9*Math.sign(v[k]));else corner(B,9*Math.sign(v[k]),9)}
+  if(!out)pin(q,name,has(k)?color[k]:color[h],k===2?1:Math.sign(v[k]),k===2?-Math.sign(v[k]||1):-1);
+  else {far.push(name);tip(p,z,has(k)?color[k]:muted);txt(add(z,k===2?0:Math.sign(v[k])*16,k===2?-Math.sign(v[k])*15:0),name,white,17)}
+  extensions.push([k,h,p,z,out]);
  }
- r=r||[55,440];positions.set(code,r);boxes.push([...r,w,h]);return r
+ if(R>45&&a>0){let arc=[];for(let j=0;j<=a;j++)arc.push(xy(31*Math.cos(j*D)/R,31*Math.sin(j*D)/R));poly(arc,'none',gold,2.5);if((a>=24&&a<=150)||(a>=212&&a<=335))txt(add(O,51*Math.cos(a*D/2),-51*Math.sin(a*D/2)),'θ',gold,17)}
+ line(O,P,'#edf4fa',3);
+ mark(0,H,P);mark(1,O,H);
+ for(let [k,h,p,z,out] of extensions){
+  mark(k,p,z);
+  if(has(h)){
+   let both=has(4)&&has(5),offset=both?(h===4?15:-15):0,shift=q=>add(q,y*offset,x*offset);
+   if(offset)for(let q of [O,z]){
+    line(q,shift(q),color[h],1.5,'3 3');
+    if(!out||q===O)line(add(shift(q),-5*y,-5*x),add(shift(q),5*y,5*x),color[h],2.2)
+   }
+   mark(h,shift(O),shift(z));if(out)tip(shift(O),shift(z),color[h]);
+  }
+ }
+ pin(O,'O',white,-1,y<0?-1:1);
+ if(inside)pin(H,'H',has(1)?color[1]:white,0,y<0?-1:1);
+ if(right)pin(A,'A',white,1,v[2]<0?-1:1);
+ if(upper)pin(B,'B',white,v[3]<0?1:-1,-1);
+ pin(P,'P',gold,x<0?-1:1,y<0?1:-1);
+ for(let p of pts)dot(p.p,p.col,5);
+ art+='<circle cx="'+P[0]+'" cy="'+P[1]+'" r="18" fill="'+gold+'" opacity=".18"/>';dot(P,gold,10);
+ let boxes=[[482,oy+19,10],[ox-17,15,8]];
+ for(let {p,t,col,dx,dy} of pts){
+  let best=1e6,pos,w=6.3*t.length+1,phi=Math.atan2(dy,dx);
+  for(let j=0;j<16;j++)for(let r of [23,33,46,62,79,95]){
+    let b=phi+j*pi/8,q=add(p,r*Math.cos(b),r*Math.sin(b)),[l,h]=q;
+    if(l<w+5||l>495-w||h<12||h>411||boxes.some(([xx,yy,ww])=>Math.abs(xx-l)<ww+w+4&&Math.abs(yy-h)<23))continue;
+    let score=r+15*(1-Math.cos(b-phi));
+    if(Math.abs(l-ox)<w+4||Math.abs(h-oy)<12)score+=22;
+    if(pts.some(z=>Math.abs(z.p[0]-l)<w+8&&Math.abs(z.p[1]-h)<19))score+=130;
+    if(avoid.some(z=>Math.abs(z[0]-l)<w+2&&Math.abs(z[1]-h)<12))score+=36;
+    if(score<best){pos=q;best=score}
+  }
+  if(pos){if(Math.hypot(pos[0]-p[0],pos[1]-p[1])>29)line(mix(p,pos,.2),mix(p,pos,.73),col,1.2);boxes.push([...pos,w]);txt(pos,t,t.includes('P')?gold:col,18)}
+ }
+ fig.innerHTML=art;
+ $('fit').hidden=!outer;$('fit').textContent=fit?'固定比例':'适应交点';
+ let status=undefinedAt.length?'直线 OP 与'+(undefinedAt[0]==='T'?'右':'上')+'切线平行，没有交点 '+undefinedAt[0]+'。':far.length?'交点 '+far.join('、')+' 在图外。点“适应交点”缩小查看。':has(4)&&has(5)?'两条斜线沿同一直线，量线错开显示。短刻度对准端点。':a===45&&right&&upper?'T 和 U 重合，因为向右 1、向上 1 正好构成 45°。':!selected.length?'从上面选择一个函数开始。':multi?'点上方函数名添加或取消，颜色和线段一一对应。':'点函数名直接切换，选“多选对比”可以叠加。';
+ $('status').textContent=status;$('status').className=undefinedAt.length||far.length?'warn':'';
 }
-for(let [p,l,col,dx,dy] of merged){let m=place(p,dx,dy,l.length*5.7,10,l==='P');if(Math.hypot(p[0]-m[0],p[1]-m[1])>31)line(p,m,col,1);txt(m,l,col,18)}
-if(i!==8||locked)for(let k of [2,3,1,5,4,0]){
- let undef=v[k]===null,zeroed=v[k]===0;
- let mid=undef?(k===2||k===4?A:B):mix(...segs[k],k===4?.43:k===5?.68:.5);
- let fixed=({
-30:[[454,276],[177,302],[463,179],[344,34],[290,280],[246,108]],
-45:[[476,266],[233,290],[485,154],[347,34],[350,292],[298,105]],
-60:[[430,333],[265,348],[465,122],[270,100],[473,220],[195,198]],
-0:[[477,313],[339,302],[476,181],[167,40],[374,168],[158,122]],
-90:[[183,190],[195,310],[436,178],[355,37],[436,302],[166,117]]
-})[a===360?0:a];let dir=[[c>0?1:-1,s<0?-1:1],[0,1],[1,0],[0,-1],[s,c],[-s,-c]][k],str=names[k]+' '+sym[k]+(undef?' 无定义':zeroed?' 0':''),w=(undef?78:zeroed?55:47),pos=fixed?fixed[k]:place(mid,...dir,w,16,true);
- for(let j=0;j<14;j++)leaders.push(mix(mid,pos,j/14));let [x,y]=pos;out+='<g data-k="'+k+'" style="cursor:pointer">';
- line(mid,pos,clr[k],1.6,undef?'3 4':'');if(!undef&&!zeroed)dot(mid,clr[k],4.5);
- out+='<rect x="'+(x-w)+'" y="'+(y-16)+'" width="'+2*w+'" height="32" rx="8" fill="'+(n===k?'#30455b':'#0b1929')+'" stroke="'+clr[k]+'" stroke-width="'+(n===k?2.6:1)+'"/>';txt(pos,str,clr[k],18);out+='</g>'
+const descriptions=[
+ '从 P 向横轴作垂线，落脚点是 H。从 H 到 P 量高度，向上为正，向下为负。',
+ '从 P 向横轴作垂线，落脚点是 H。从 O 到 H 量水平位置，向右为正，向左为负。',
+ '在最右点 A 画竖直切线，它与直线 OP 相交于 T。从 A 到 T 量高度，向上为正。',
+ '在最高点 B 画水平切线，它与直线 OP 相交于 U。从 B 到 U 量水平距离，向右为正。',
+ '直线 OP 与右切线相交于 T。量从圆心 O 到 T 的整段，沿 OP 为正，反向为负。',
+ '直线 OP 与上切线相交于 U。量从圆心 O 到 U 的整段，沿 OP 为正，反向为负。'
+];
+const whyUnit=[
+ '斜边 OP 为 1，所以 HP ÷ OP 就等于 HP。',
+ '斜边 OP 为 1，所以 OH ÷ OP 就等于 OH。',
+ '横边 OA 为 1，所以 AT ÷ OA 就等于 AT。',
+ '竖边 OB 为 1，所以 BU ÷ OB 就等于 BU。',
+ '横边 OA 为 1，所以 OT ÷ OA 就等于 OT。',
+ '竖边 OB 为 1，所以 OU ÷ OB 就等于 OU。'
+];
+function par(t){return t.includes('/')||t.includes('−')?'('+t+')':t}
+function answer(m,k){let {a,v,label,w}=m;return sym[k]+' '+a+'° '+(v[k]===null?'无定义':(w?'= ':'≈ ')+label[k])}
+function math(m,k){
+ const {x,y,v,a,label,w}=m;
+ let xx=label[1],yy=label[0],num=[yy,xx,yy,xx,'1','1'][k],den=['1','1',xx,yy,xx,yy][k];
+ let title='<h2>'+names[k]+' '+sym[k]+'<span>'+en[k]+'　'+seg[k][0]+' → '+seg[k][1]+'</span></h2>';
+ let isAcute=a>0&&a<90,missing=v[k]===null;
+ let read=missing?('直线 OP 与'+(k===2||k===4?'右切线平行，找不到 T。':'上切线平行，找不到 U。')):descriptions[k];
+ if(!missing&&v[k]===0)read+='此时 '+seg[k][0]+' 与 '+seg[k][1]+' 重合，读数为 0。';
+ let rule=isAcute?whyUnit[k]:'';
+ let definition=sym[k]+' θ = '+(isAcute?ratio[k]+' = ':'')+expr[k];
+ let result=answer(m,k),work=par(num)+' ÷ '+par(den);
+ if(missing)work+='　分母为 0，不能相除。';
+ else if(w&&label[k].includes('√'))result+=' ≈ '+fmt(v[k]);
+ let extra='';
+ if(isAcute&&k>1)extra=['','','同一个角，横边由 x 变成 1，所有边都除以 x。原来高 y，现在高 y ÷ x。','同一个角，竖边由 y 变成 1，所有边都除以 y。原来宽 x，现在宽 x ÷ y。','横边由 x 变成 1，所有边都除以 x。原来的斜边长 1，放大后就是 1 ÷ x。','竖边由 y 变成 1，所有边都除以 y。原来的斜边长 1，放大后就是 1 ÷ y。'][k];
+ if(a>90&&a%90!==0)extra='先按所在象限给坐标加上正负号，再计算。线段长度取结果的绝对值。';
+ return '<article class="formula" style="--c:'+color[k]+'">'+title+'<p>'+read+'</p>'+(rule?'<p>'+rule+'</p>':'')+'<div class="math"><div>'+definition+'</div><span>'+(w?'代入　':'近似代入　')+work+'</span><strong>'+result+'</strong></div>'+(extra?'<p>'+extra+'</p>':'')+'</article>'
 }
-fig.innerHTML=out;
-$('cue').textContent=i===8?'找出题目中的线段，再选名称':n<0?'点彩色名称，查看对应线段和计算过程':v[n]===null?'没有交点，分母为 0':names[n]+' '+sym[n]+' · '+seg[n][0]+' → '+seg[n][1]+'　'+exact(n);
-let off=Math.abs(t)>2.3||Math.abs(u)>2.3;
-$('warn').textContent=(t===null?'直线与右切线平行，找不到 T。':u===null?'直线与上切线平行，找不到 U。':off?'交点在画面外，箭头指向它。':'');
-$('angle').value=a;$('deg').textContent=a+'°';[...$('angles').children].forEach(b=>b.className=parseInt(b.textContent)===a?'sel':'');
-keys.forEach((b,j)=>{let k=order[j];b.innerHTML=names[k]+' '+sym[k]+' · '+seg[k]+'<b>'+exact(k)+'</b><small>'+(radicals[ref()]&&v[k]!==null&&Math.abs(v[k]-Math.round(v[k]))>1e-8?'≈ '+fmt(v[k]):en[k])+'</small>';b.className=n===k?'chosen':''});
-prove();let title=data[i][1],caption=data[i][2],hint=data[i][3],formula='',num='';
-if(i===0&&(a>90||a===0||a===90)){caption='圆心是 O，圆上的点是 P。P 的横坐标记作 x，纵坐标记作 y。';formula='半径 OP 始终为 1';num='P ≈ ('+fmt(c)+', '+fmt(s)+')'}else if(i===0){formula='以 θ 为参照，OH 是邻边，HP 是对边。';num='斜边 OP = 1'}
-else if(n>=0&&i!==8){let div=[1,1,c,s,c,s][n],topval=[s,c,s,c,1,1][n];formula=sym[n]+' θ = '+rat[n]+'<br>'+['HP ÷ OP = HP','OH ÷ OP = OH','HP ÷ OH = AT ÷ OA = AT','OH ÷ HP = BU ÷ OB = BU','OP ÷ OH = OT ÷ OA = OT','OP ÷ HP = OU ÷ OB = OU'][n];num=sym[n]+' '+a+'° '+(v[n]===null?'无定义':Math.abs(v[n]*1000-Math.round(v[n]*1000))<1e-8?'= '+fmt(v[n]):'≈ '+fmt(v[n]));
-if(v[n]===null){caption='直线 OP 和'+(rt?'右':'上')+'切线平行，没有交点。分母变成了 0，不能做除法。';hint='把角度调小或调大一点，看看交点怎样移回画面。';formula=sym[n]+' θ = '+rat[n]+'，分母为 0。'}
-else if(a>90||a===0||a===90){caption=['从 H 到 P，向上为正，向下为负。','从 O 到 H，向右为正，向左为负。','从 A 到 T，向上为正，向下为负。','从 B 到 U，向右为正，向左为负。','从 O 到 T，与 OP 同向为正，反向为负。','从 O 到 U，与 OP 同向为正，反向为负。'][n];formula=sym[n]+' θ = '+['y','x','y ÷ x','x ÷ y','1 ÷ x','1 ÷ y'][n]+'　（单位圆）';hint='P 的坐标约为 ('+fmt(c)+', '+fmt(s)+')。线段的长度取绝对值。'}
-}else if(i===7){num='斜边、横边、竖边，轮流当 1';formula='P → 正弦 HP、余弦 OH<br>T → 正切 AT、正割 OT<br>U → 余切 BU、余割 OU';if(a%90===0){caption='横向看余弦，竖向看正弦。图中的等号表示几个点落在同一个位置。';hint=c===0?'OP 与右切线平行，正切和正割都没有定义。':'OP 与上切线平行，余切和余割都没有定义。';num='sin '+a+'° = '+exact(0)+'　cos '+a+'° = '+exact(1);formula='P 的坐标是 ('+fmt(c)+', '+fmt(s)+')'}if(a===45)hint='45° 时 T 与 U 重合。正切和余切都等于 1，正割和余割都等于 √2。';if(a>90&&a%90!==0)caption='横向向右为正，竖向向上为正。斜向沿 OP 为正，反方向为负。'}
-else{caption=questions[quiz][0];num='第 '+(quiz+1)+' 题 / '+questions.length+' 题';formula='在图中找对应的线段。'}
-$('heading').textContent=title;$('caption').textContent=caption;$('hint').textContent=hint;$('calc').style.setProperty('--col',n<0?gold:clr[n]);$('calc').innerHTML=formula+'<strong>'+num+'</strong>';$('english').textContent=n<0?'':en[n]+'  /  '+sym[n];$('counter').textContent=i===8?'动手验证':'第 '+(i+1)+' 步 / 8 步';
+function explain(m){
+ const {a,x,y,v,label,w}=m;
+ $('legend').innerHTML=selected.map(k=>'<div class="legendItem" style="color:'+color[k]+'"><b>'+names[k]+' '+sym[k]+'</b><span>'+seg[k][0]+' → '+seg[k][1]+'</span><strong>'+(v[k]===null?'':w?'= ':'≈ ')+label[k]+'</strong></div>').join('');
+ $('guide').hidden=!selected.length;
+ $('inlineRule').textContent=selected.length===1?sym[focus]+' θ = '+(a>0&&a<90?ratio[focus]+' = ':'')+expr[focus]:'';
+ if(!selected.length){$('what').innerHTML='选一个函数，就能看到对应的线段、公式和计算过程。';$('formula').innerHTML='';return}
+ let coords='P 的横坐标为 x，纵坐标为 y。';
+ if(selected.length===1&&selected[0]<2)coords=selected[0]===0?'只看 P 相对圆心的高度 y。':'只看 P 相对圆心的水平位置 x。';
+ let sentence=(w?'':'≈ ')+ '('+label[1]+', '+label[0]+')';
+ $('what').innerHTML='<span class="sub">'+coords+'</span><br>θ = '+a+'°　 P '+(w?'= ':'')+sentence;
+ $('formula').innerHTML=selected.map(k=>math(m,k)).join('');
 }
-const questions=[
-['从 P 垂直落到横轴，HP 是哪个函数？',0,30,[1,0,2],'斜边 OP 是 1，竖边 HP 就是正弦。'],
-['圆心到落脚点的横向距离 OH 呢？',1,60,[5,0,1],'斜边 OP 是 1，横边 OH 就是余弦。'],
-['向右走 1，竖着升高的 AT 是什么？',2,45,[2,4,3],'横边 OA 是 1，竖边 AT 就是正切。'],
-['走到右切线，整条斜边 OT 是什么？',4,60,[5,4,2],'横边 OA 是 1，斜边 OT 就是正割。'],
-['升高 1，横着走的 BU 是什么？',3,30,[1,3,5],'竖边 OB 是 1，横边 BU 就是余切。'],
-['走到上切线，整条斜边 OU 是什么？',5,45,[5,4,3],'竖边 OB 是 1，斜边 OU 就是余割。']];
-function challenge(){let q=questions[quiz];a=q[2];locked=false;$('answers').innerHTML='';$('feedback').textContent='';q[3].forEach(k=>btn('answers',names[k]+' '+sym[k],()=>{if(locked)return;if(k===q[1]){locked=true;$('feedback').textContent='答对了！'+q[4];draw();$('next').textContent=quiz===5?'回顾六条线':'下一题'}else $('feedback').textContent='再看一眼。'+names[k]+' 对应 '+seg[k]+'，题目要找的是 '+seg[q[1]]+'。'}))}
-function stop(){halt();playing=false;$('play').textContent='▶ 连续讲解';$('bar').style.width='0%'}
-function go(j,auto=false){
-if(!auto)stop();i=j;let id=++token;let now=performance.now();start=now;anim=(i===3||i===5)?0:1;
-$('answers').innerHTML='';$('feedback').textContent='';$('feedback').hidden=i!==8;$('keys').style.display=i===8?'none':'grid';
-$('prev').textContent=i===0?'回到 30°':'上一步';$('next').textContent=i===7?'去挑战':i===8?'换一题':'下一步';
-if(i===8){full=false;angles();quiz=0;challenge()}
-tabs.forEach((b,k)=>b.className=(i>=groups[k]&&i<(groups[k+1]||9))?'sel':'');
-draw();
-if(anim===0||auto){
-function step(now){if(id!==token)return;let t=(now-start)/1000;
-if(anim<1){anim=.5-.5*Math.cos(pi*Math.min(1,t/1.65));draw()}
-if(playing){let f=t/[8,9,9,11,9,11,9,10][i];$('bar').style.width=Math.min(100,100*f)+'%';
-if(i<3){let z=Math.round(i===0?30+20*Math.sin(pi*Math.min(1,t/7))**2:i===1?30+30*Math.sin(pi*Math.min(1,t/8))**2:30+30*Math.sin(pi*Math.min(1,t/8))**2);if(z!==a){a=z;draw()}}
-if(i>=3&&i<=7&&t>2){let z=Math.round(30+(i===3||i===7?15:30)*Math.sin(pi*Math.min(1,(t-2)/(i===3||i===5?8:6)))**2);if(z!==a){a=z;draw()}}
-if(f>=1){if(i===7){stop();return}go(i+1,true);return}}
-if(anim<1||playing)requestAnimationFrame(step)}
-requestAnimationFrame(step)}
+const proofCache=new Map();
+function proof(m){
+ const {a,r,x,y,w,label}=m;
+ let key=a+'|'+selected.join();if(proofCache.has(key)){$('why').innerHTML=proofCache.get(key);return}
+ let head,steps=[],art='';
+ const useX=selected.some(k=>k!==0&&k!==5),useY=selected.some(k=>k!==1&&k!==4);
+ const X=has(1)?V:'#b1cce4',Y=has(0)?G:'#b1cce4';
+ const z=(x,y,t,col=white,size=16)=>art+='<text x="'+x+'" y="'+y+'" font-size="'+size+'" text-anchor="middle" fill="'+col+'">'+t+'</text>';
+ const l=(x,y,u,v,col,w=3)=>art+='<line x1="'+x+'" x2="'+u+'" y1="'+y+'" y2="'+v+'" stroke="'+col+'" stroke-width="'+w+'"/>';
+ const tri=(points,cl)=>art+='<polygon points="'+points+'" fill="'+cl+'" stroke="#a6bfce" stroke-width="2"/>';
+ const sq=(x,y)=>art+='<path d="M'+(x-9)+' '+y+'v-9h9" fill="none" stroke="#e7f2fc" stroke-width="1.6"/>';
+ if(!selected.length){$('why').innerHTML='<p>先选择要研究的函数，再点角度。</p>';return}
+ if(!w){
+ head=a+'° 怎样求值？';
+ steps=['在单位圆上读取 P 的坐标。上面的小数是近似值，最多保留四位小数。','也可以把计算器调成角度模式（DEG），用角度求出坐标后代入上面的公式。','点 30°、45°、60° 或 90°，看不用计算器的几何推导。'];
+ }else if(r===30){
+ head='30° 从哪里来？把 60° 平分';
+ tri('77,96 219,14 219,178','#15283d');tri('77,96 219,14 219,96','#1e4657');
+ l(77,96,219,96,X);l(219,14,219,96,Y,4);sq(219,96);
+ z(60,102,'O');z(232,17,'P');z(235,100,'H');z(134,47,'1');z(134,156,'1');z(255,58,'1/2',Y);z(255,149,'1/2');z(148,88,'30°',gold);if(useX)z(159,116,'√3/2',X);
+ steps=['画边长为 1 的等边三角形。连接 O 和对边中点 H。上下两个三角形的三条对应边都相等。','所以 OH 垂直于对边，并把 60° 平分成两个 30°。上半段 HP = 1 ÷ 2 = 1/2。'];
+ if(useX)steps.push('勾股定理给出 OH² = 1² − (1/2)² = 3/4，所以 OH = √3/2。');
+ }else if(r===60){
+ head='60° 看等边三角形的底角';
+ tri('72,165 158,16 244,165','#15283d');tri('72,165 158,16 158,165','#1e4657');
+ l(72,165,158,165,X,4);l(158,16,158,165,Y,4);sq(158,165);
+ z(55,169,'O');z(174,19,'P');z(158,182,'H');z(100,83,'1');z(111,183,'1/2',X);z(206,183,'1/2');if(useY)z(190,110,'√3/2',Y);z(117,150,'60°',gold);
+ steps=['等边三角形每边长 1，每个角都是 60°。从顶点 P 向底边作高。','高也是中线，所以底边被平分。横边 OH = 1 ÷ 2 = 1/2。'];
+ if(useY)steps.push('竖边 HP² = 1² − (1/2)² = 3/4，取正平方根，HP = √3/2。');
+ }else if(r===45){
+ head='45° 的两条直角边一样长';
+ tri('88,158 220,26 220,158','#1e4657');l(88,158,220,158,X,4);l(220,158,220,26,Y,4);sq(220,158);
+ z(70,164,'O');z(235,26,'P');z(234,173,'H');z(142,80,'1');z(152,180,'b',X);z(239,98,'b',Y);z(138,146,'45°',gold);z(200,82,'45°',gold);
+ steps=['另一个锐角也是 90° − 45° = 45°。等角对等边，两条直角边都记作 b。','斜边长 1。勾股定理给出 b² + b² = 1，所以 b² = 1/2。','边长取正，b = √(1/2) = √2/2。'];
+ }else{
+ head=a+'° 直接读坐标';
+ art='<circle cx="160" cy="95" r="70" fill="#13304a" stroke="#7f9ebc" stroke-width="2"/>';
+ l(46,95,274,95,muted,2);l(160,8,160,183,muted,2);l(160,95,160+70*x,95-70*y,r?Y:X,4);
+ art+='<circle cx="'+(160+70*x)+'" cy="'+(95-70*y)+'" r="6" fill="'+gold+'"/>';
+ z(145,115,'O');z(160+70*x+(r?48:0),95-70*y+(r?3:-15),'P ('+fmt(x)+', '+fmt(y)+')',gold);
+ steps=[({0:'从圆的最右端出发。',90:'转过四分之一圈，P 就在圆心正上方，恰好高出一个半径。',180:'转过半圈，P 在圆心正左方，水平向左一个半径。',270:'转过四分之三圈，P 在圆心正下方，下降了一个半径。',360:'转完一圈，P 回到最右端。'})[a],'水平坐标 x = '+fmt(x)+'，竖直坐标 y = '+fmt(y)+'。'];
+ }
+ if(w&&a>90&&r!==0&&r!==90){let op=a<180?'180° − '+a+'°':a<270?a+'° − 180°':'360° − '+a+'°';head=a+'° 先看它与横轴的夹角';steps.unshift(op+' = '+r+'°。下图先用第一象限的三角形算出边长。');steps.push('原点出发，P 在'+(x<0?'左':'右')+(y<0?'下':'上')+'方，记上方向后 x = '+label[1]+'，y = '+label[0]+'。')}
+ const simplify={
+ 30:['1/2','√3/2','(1/2) ÷ (√3/2) = 1/√3 = √3/3','(√3/2) ÷ (1/2) = √3','1 ÷ (√3/2) = 2/√3 = 2√3/3','1 ÷ (1/2) = 2'],
+ 45:['√2/2','√2/2','(√2/2) ÷ (√2/2) = 1','(√2/2) ÷ (√2/2) = 1','1 ÷ (√2/2) = √2','1 ÷ (√2/2) = √2'],
+ 60:['√3/2','1/2','(√3/2) ÷ (1/2) = √3','(1/2) ÷ (√3/2) = 1/√3 = √3/3','1 ÷ (1/2) = 2','1 ÷ (√3/2) = 2/√3 = 2√3/3']};
+ let result=w?selected.map(k=>'<div style="color:'+color[k]+'">'+(simplify[a]?sym[k]+' '+a+'° = '+simplify[a][k]:answer(m,k))+'</div>').join(''):'';
+ let html='<h2>'+head+'</h2>'+(art?'<svg viewBox="0 0 320 190" role="img" aria-label="'+head+'">'+art+'</svg>':'')+'<ol>'+steps.map(l=>'<li>'+l+'</li>').join('')+'</ol>'+(result?'<div class="res">'+result+'</div>':'');
+ if(proofCache.size>200)proofCache.clear();proofCache.set(key,html);$('why').innerHTML=html
 }
-function change(x){if(i===8)go(7);stop();++token;anim=1;a=Math.max(0,Math.min(360,Math.round(x)));draw()}
-$('range').onclick=spin;
-$('prev').onclick=()=>{if(i===8&&quiz>0){quiz--;challenge();draw();$('next').textContent='换一题'}else if(!i)change(30);else go(i-1)};
-$('next').onclick=()=>{if(i===8){if(quiz===5)go(7);else{quiz++;challenge();draw();$('next').textContent=quiz===5?'回顾六条线':'换一题'}}else go(i+1)};
-$('play').onclick=()=>{if(playing){stop();return}playing=true;full=false;angles();a=30;$('play').textContent='Ⅱ 暂停';go(i>=7?0:i,true)};
-$('angle').oninput=e=>change(+e.target.value);
-let drag=false,dragOrigin;
-function move(e){if(!drag)return;let p=new DOMPoint(e.clientX,e.clientY).matrixTransform(fig.getScreenCTM().inverse()),x=p.x-dragOrigin[0],y=dragOrigin[1]-p.y;if(Math.hypot(x,y)<14)return;let angle=Math.atan2(y,x)/D;if(angle<0)angle+=360;if(angle<0.5&&a>270)angle=360;change(angle)}
-fig.onpointerdown=e=>{let g=e.target.closest('[data-k]');if(g){go(order.indexOf(+g.dataset.k)+1);return}drag=true;dragOrigin=[ox,oy];fig.setPointerCapture(e.pointerId);move(e)};fig.onpointermove=move;fig.onlostpointercapture=()=>drag=false;
-function prove(){for(let b of $('special').children)b.className=parseInt(b.textContent)===a?'sel':'';
-let r=ref(),w=radicals[r],title='',body='',diagram='';
-const green=clr[0],purple=clr[1];
-let tri=(p,col)=>'<polygon points="'+p+'" fill="'+col+'" stroke="#85a5b9" stroke-width="2"/>',l=(x,y,u,v,col)=>'<line x1="'+x+'" x2="'+u+'" y1="'+y+'" y2="'+v+'" stroke="'+col+'" stroke-width="4"/>',z=(x,y,t,col=white)=>'<text x="'+x+'" y="'+y+'" font-size="16" text-anchor="middle" fill="'+col+'">'+t+'</text>';
-if(!w){$('why').innerHTML='<b>换个角度看推导</b><p>点 30°、45°、60° 看怎样用三角形算出边长，点 90° 看圆顶的坐标。</p>';return}
-if(r===30){
- title='把等边三角形从中间分开';
- diagram=tri('36,88 244,28 244,148','#143653').replace('36,88','140,88')+tri('140,88 244,28 244,88','#245269')+l(140,88,244,88,purple)+l(244,28,244,88,green)+z(180,45,'1')+z(181,142,'1')+z(268,61,'1/2',green)+z(268,124,'1/2')+z(193,109,'√3/2',purple)+z(112,86,'30°',gold)+l(128,80,168,81,gold)+z(134,105,'O')+z(244,20,'P')+z(31,60,'60°')+z(31,85,'平分')+z(31,110,'↓')+z(31,135,'30°',gold);
- body='画一个边长为 1 的等边三角形。连接左顶点和对边中点。两边的三角形三条对应边都相等，所以左边的 60° 被平分，右边也正好分成两段，每段长 1/2。取上半个三角形，竖边就是 1/2。<br>两条直角边的平方和等于斜边的平方。横边² = 1 − 1/4 = 3/4，所以横边 = √3/2。'
-}else if(r===60){
- title='同一把三角尺，换一个角看';
- diagram=tri('72,148 150,13 228,148','#143653')+tri('72,148 150,13 150,148','#245269')+l(72,148,150,148,purple)+l(150,148,150,13,green)+z(96,78,'1')+z(113,168,'1/2',purple)+z(192,168,'1/2')+z(178,99,'√3/2',green)+z(111,138,'60°',gold)+z(57,156,'O')+z(167,19,'P');
- body='从边长为 1 的等边三角形顶点向底边作垂线。左下角仍是 60°，底边被平分，所以横边为 1/2。<br>竖边 = √(1 − (1/2)²) = √3/2。和 30° 相比，横边与竖边的长度正好互换。'
-}else if(r===45){
- title='两个锐角相等，两条直角边也相等';
- diagram=tri('80,150 200,30 200,150','#245269')+l(80,150,200,150,purple)+l(200,150,200,30,green)+z(123,83,'1')+z(140,169,'x',purple)+z(219,97,'x',green)+z(126,140,'45°',gold)+z(180,85,'45°',gold)+z(65,156,'O')+z(212,26,'P');
- body='一个锐角为 45°，另一个就是 90° − 45° = 45°。两边一样长，都记作 x。<br>勾股定理给出 x² + x² = 1²，所以 x² = 1/2。边长取正，x = √(1/2) = √2/2。'
-}else{
- title='直接读圆上的坐标';
- diagram='<circle cx="150" cy="89" r="65" stroke="#91aec3" stroke-width="2" fill="none"/>'+l(52,89,248,89,muted)+l(150,8,150,170,muted)+l(150,89,150+c*65,89-s*65,r?green:purple)+z(132,110,'O')+z(150+c*65+(r?52:0),89-s*65+(r?5:-14),'P ('+fmt(c)+', '+fmt(s)+')',gold);
- body=(a===90?'转过四分之一圈，P 到达圆的最高点。它正好在 O 的正上方，向右走了 0，向上走了 1 个半径。':a===270?'转过四分之三圈，P 在最低点。横坐标是 0，纵坐标是 −1。':a===180?'半圈后 P 落在最左边，横坐标是 −1，纵坐标是 0。':'P 在圆的最右边，横坐标是 1，纵坐标是 0。')+'<br>正弦读纵坐标，余弦读横坐标。'
+const common=[0,30,45,60,90];
+let lastTable='',lastCalc='';
+function sheet(){
+ const key=selected.join(',')+'/'+(common.includes(a)?a:'other');if(lastTable===key)return;lastTable=key;
+ $('table').innerHTML=selected.length?'<table><thead><tr><th>θ</th>'+common.map(x=>'<th><button data-angle="'+x+'" class="'+(a===x?'pick':'')+'">'+x+'°</button></th>').join('')+'</tr></thead><tbody>'+selected.map(k=>'<tr><th style="color:'+color[k]+'">'+sym[k]+'</th>'+common.map(x=>'<td class="'+(a===x?'highlight':'')+'">'+values(x).label[k]+'</td>').join('')+'</tr>').join('')+'</tbody></table>':'<p>请先选一个函数。</p>'
 }
-if(a>90&&r!==0&&r!==90)body+='<br>这个角与横轴夹出的锐角是 '+r+'°。再看 P 的方向，横向向左取负，竖向向下取负。';
-$('why').innerHTML='<h3>'+a+'° 怎么算？</h3><b>'+title+'</b><svg class="mini" viewBox="0 0 300 180" aria-label="'+title+'">'+diagram+'</svg><p>'+body+'</p><strong style="color:'+green+'">sin '+a+'° = '+exact(0)+'</strong>　<strong style="color:'+purple+'">cos '+a+'° = '+exact(1)+'</strong>';
+$('table').onclick=e=>{const x=e.target.dataset.angle;if(x!==undefined){setAngle(+x);$('board').scrollIntoView({block:'start'})}};
+function render(){
+ const m=values(a);
+ $('angle').value=a;if(document.activeElement!==$('degree'))$('degree').value=a;
+ for(let b of [...$('angles').children,...$('special').children])b.className=parseInt(b.textContent)===a?'pick':'';
+ $('one').setAttribute('aria-pressed',!multi);$('many').setAttribute('aria-pressed',multi);$('funcs').className=multi?'multi':'';
+ buttons.forEach((b,k)=>{b.setAttribute('aria-pressed',has(k));b.firstElementChild.textContent=has(k)?'✓':''});
+ graph(m);sheet();
+ let key=a+'|'+selected.join();if(key!==lastCalc){lastCalc=key;explain(m);proof(m)}
 }
-function halt(){spinning=false;spinID++;$('range').textContent='↺ 转一整圈'}
-function spin(){if(spinning){halt();return}stop();token++;anim=1;if(i===8)go(7);let id=++spinID,initial=a===360?0:a,begin=performance.now();spinning=true;$('range').textContent='Ⅱ 暂停旋转';
-function tick(now){if(!spinning||spinID!==id)return;let j=Math.min(360,Math.floor((now-begin)/45));let x=initial+j;a=x>360?x-360:x;draw();if(j===360)halt();else requestAnimationFrame(tick)}
-requestAnimationFrame(tick)}
-for(let x of [0,30,45,60,90,180,270,360])btn('special',x+'°',()=>change(x));angles();go(7);
+function run(mode){
+ let was=frame&&mode===(stage<0?'spin':'guide');stop();if(was){render();return}
+ let start=performance.now(),base=a===360?0:a,prev=-1;
+ if(mode==='spin'){$('spin').textContent='Ⅱ 暂停旋转';fit=false}
+ else{$('guide').textContent='■ 结束演示';stage=0}
+ function loop(now){
+  const t=(now-start)/1000;
+  if(mode==='spin'){
+    let step=Math.min(360,Math.floor(t*24));if(prev!==step){let z=base+step;a=z>360?z-360:z;prev=step;render()}
+    if(step>=360){stop();render();return}
+  }else{
+    let k=selected[Math.min(selected.length-1,Math.floor(t/4.8))],p=t%4.8;
+    if(t>=4.8*selected.length){stop();render();return}
+    stage=1;graph(values(a));
+    let el=fig.querySelector('[data-segment="'+sym[k]+'"]');
+    let caption=values(a).v[k]===null?names[k]+'没有定义。切线和直线 OP 平行。':p<1.3?'先找到 '+seg[k][0]+'，从这里开始量。':p<3.1?'沿'+['竖直','水平','竖直','水平','斜线','斜线'][k]+'方向，量到 '+seg[k][1]+'。':names[k]+'对应 '+seg[k]+'。'+answer(values(a),k);
+    if(!fit&&((k===2||k===4)&&Math.abs(values(a).v[2])>1.73||(k===3||k===5)&&Math.abs(values(a).v[3])>2.09))caption='交点在图外，箭头只表示延伸方向。点“适应交点”可看全。';
+    if(el){
+      let path=el.querySelector('line'),f=Math.min(1,Math.max(0,(p-1.25)/1.8));
+      let l=+path.getAttribute('x1'),h=+path.getAttribute('y1'),u=+path.getAttribute('x2'),b=+path.getAttribute('y2');
+      path.setAttribute('x2',l+(u-l)*f);path.setAttribute('y2',h+(b-h)*f);
+      let d=document.createElementNS('http://www.w3.org/2000/svg','circle');d.setAttribute('cx',l+(u-l)*f);d.setAttribute('cy',h+(b-h)*f);d.setAttribute('r',8);d.setAttribute('fill',color[k]);d.setAttribute('stroke','white');d.setAttribute('stroke-width',2);fig.appendChild(d)
+    }
+    $('status').textContent=caption;
+  }
+  frame=requestAnimationFrame(loop)
+ }
+ frame=requestAnimationFrame(loop)
+}
+$('spin').onclick=()=>run('spin');$('guide').onclick=()=>run('guide');
+function move(e){
+ if(!drag)return;
+ const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(fig.getScreenCTM().inverse()),dx=p.x-250,dy=212-p.y;
+ if(Math.hypot(dx,dy)<6)return;
+ let angle=Math.atan2(dy,dx)/D;if(angle<0)angle+=360;if(angle<.5&&a>270)angle=360;
+ if(a!==Math.round(angle))setAngle(angle)
+}
+fig.onpointerdown=e=>{let anim=!!frame;stop();if(anim)render();drag=true;fig.setPointerCapture(e.pointerId);move(e)};
+fig.onpointermove=move;fig.onlostpointercapture=fig.onpointercancel=fig.onpointerup=()=>drag=false;
+let question=-1;
+function newQuestion(){
+ $('choices').innerHTML='';$('feedback').textContent='';$('another').hidden=!selected.length;
+ if(!selected.length){$('test').textContent='选择函数后再试一试。';return}
+ question=(question+1)%(selected.length*5);
+ let k=selected[question%selected.length],angle=[45,60,30,90,0][Math.floor(question/selected.length)],m=values(angle),right=m.label[k];
+ $('test').textContent='不看表，试着算一算 '+sym[k]+' '+angle+'° 等于多少？';
+ let ans=[...new Set([right,...common.map(x=>values(x).label[k]),'1','0','2'])].slice(0,3);
+ ans.push(...ans.splice(0,(k+question+1)%3));
+ for(let value of ans)button('choices',value,()=>{$('feedback').textContent=value===right?'答对了！'+answer(m,k)+'。':'再想想，'+sym[k]+' θ = '+expr[k]+'。'});button('choices','回图验证',()=>{setAngle(angle);$('board').scrollIntoView({block:'start'})})
+}
+$('another').onclick=newQuestion;
+configure([0],false,0);
 </script></body></html>
