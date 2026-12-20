@@ -9,6 +9,12 @@
 @media(max-width:780px){main{width:min(96%,580px);padding:10px 0}.layout{grid-template-columns:1fr}.canvas{position:static;padding:10px}.bar{margin:7px 0 9px;gap:7px}header{font-size:12px}h1{font-size:23px}.modes{width:100%}.modes button{flex:1;font-size:14px;padding:6px 3px}#funcs{grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:8px}.choice{min-height:39px;padding:6px 2px}.choice i{width:15px;height:15px;font-size:11px;line-height:13px}#fig{max-height:clamp(244px,38svh,385px)}.angles{gap:3px}.angles button{font-size:12px;padding:7px 0}.operate{margin:7px 0}.legendItem:only-child{font-size:15px}.legendItem{font-size:12px;gap:3px}#status{font-size:12px}#tools button{padding:5px 7px;font-size:12px}#quick{display:flex;justify-content:space-between;margin:9px 0 1px;font-size:13px}#quick a{color:var(--mint)}table{font-size:13px}th button{font-size:13px;padding:4px 7px}.explain{gap:9px}.subsection .split{flex-wrap:wrap}h2{font-size:19px}footer{font-size:13px}.math{padding:9px}.math strong{font-size:17px}.proof li{font-size:15px}}
 @media(max-width:370px){.choice span{font-size:12px}.choice b{font-size:15px}.choice{gap:4px}.canvas{padding:8px}.legendItem span{font-size:11px}.canvas .split{font-size:11px}.angles button{font-size:11px}.operate{gap:4px}.angles{gap:2px}#tools button{padding:5px}.legendItem{padding:5px 3px}}
 @media(max-height:760px){.canvas{position:static}}
+
+#symbols{padding:14px 17px}#symbols h2{font-size:17px;margin-bottom:5px}#symbols p{font-size:15px;margin:3px 0}#symbols b{color:var(--gold)}#symbols summary{font-size:14px}#symbols details{border-top:1px solid var(--line);padding-top:8px;margin-top:10px}#symbols dl{margin:6px 0;display:grid;grid-template-columns:42px 1fr;gap:6px;font-size:14px}#symbols dt{color:var(--gold);font-weight:700}#symbols dd{margin:0;color:#c8dbea}#symbolNow{padding-top:4px}#symbolNow p{color:#c5d8e9}#symbolNow .out{color:var(--gold)}
+#near{border-top:1px solid var(--line);padding:7px 0 0;margin-top:7px}#near[hidden]{display:none}.nearRow{display:flex;gap:4px;align-items:center;margin:4px 0}.nearRow span{font-size:13px;color:var(--dim);min-width:78px}.nearRow button{font-size:13px;padding:5px 0;flex:1}.theta{font-weight:700;color:var(--gold)}#status{line-height:1.45}#symbols .note{font-size:14px}
+#thetaCaption{font-size:14px}#thetaCaption span{color:var(--gold)}#legend .legendItem span{font-size:14px}#board{position:static}#fig{overflow:hidden}
+@media(min-width:781px) and (min-height:850px){#board{position:sticky;top:5px}#fig{max-height:41vh}}
+@media(max-width:780px){#symbols{padding:11px 13px}#symbols p{font-size:14px}#quick{flex-wrap:wrap}.nearRow button{font-size:12px;padding:7px 0}.nearRow span{min-width:72px;font-size:12px}#thetaCaption{font-size:12px}#legend .legendItem span{font-size:12px}#status{min-height:26px}}
 </style></head>
 <body><main>
 <header><a href="../">‹ 数学实验室</a><button id="reset">恢复初始状态 ↺</button></header>
@@ -16,15 +22,32 @@
 <nav id="funcs" aria-label="选择要显示的函数"></nav>
 <div class="layout">
 <section class="card canvas" id="board">
-<div class="split"><span>拖动金色点 P　半径 OP = 1</span><div id="tools"><button id="fit" hidden>适应交点</button><button id="spin">↺ 转一整圈</button></div></div>
+<div class="split"><span id="thetaCaption"><span>θ（西塔）</span> · 拖动圆上的金色点 P</span><div id="tools"><button id="spin">↺ 转一整圈</button></div></div>
 <svg id="fig" viewBox="0 0 500 424" aria-label="单位圆与选中函数对应的线段" role="img"></svg>
 <div id="legend"></div><div id="inlineRule"></div>
-<div class="operate"><label id="deg"><input id="degree" type="number" min="0" max="360" step="1" inputmode="numeric" aria-label="输入角度">°</label><button id="minus" aria-label="减少一度">−</button><input id="angle" type="range" min="0" max="360" value="30" aria-label="旋转角度"><button id="plus" aria-label="增加一度">+</button></div>
+<div class="operate"><label id="deg"><span style="padding-left:6px">θ</span><input id="degree" type="number" min="0" max="360" step="1" inputmode="numeric" aria-label="输入角度">°</label><button id="minus" aria-label="减少一度">−</button><input id="angle" type="range" min="0" max="360" value="30" aria-label="旋转角度"><button id="plus" aria-label="增加一度">+</button></div>
 <div id="angles" class="angles"></div>
-<p id="status"></p>
-<div id="quick"><a href="#work">看计算步骤 ↓</a><a href="#proof">看特殊角推导 ↓</a><a href="#sheet">查表 ↓</a></div>
+<p id="status"></p><div id="near" hidden></div>
+<div id="quick"><a href="#symbols">看符号 ↓</a><a href="#work">看计算步骤 ↓</a><a href="#proof">看特殊角推导 ↓</a><a href="#sheet">查表 ↓</a></div>
 </section>
 <div class="explain">
+<section class="card" id="symbols">
+<h2>先认图上的符号</h2>
+<p><b>θ</b> 是希腊字母 theta，读作“西塔”（/ˈθiːtə/）。从圆心 O 向右画一条射线，把它逆时针转到 OP 的方向。转过的角度就是 θ。</p>
+<p><b>O</b> 是圆心，也是坐标原点 (0, 0)。<b>P</b> 是圆上跟着角度移动的点。连起 O 和 P 就是半径 OP，长度始终为 1。</p>
+<div id="symbolNow"></div>
+<details><summary>查看所有字母、切线和图中记号</summary>
+<dl>
+<dt>x，y</dt><dd>x 表示水平位置，向右为正。y 表示竖直位置，向上为正。坐标 (x, y) 先读横坐标，再读纵坐标。</dd>
+<dt>θ，°</dt><dd>θ 是角的名字，° 是角度单位“度”。θ = 30° 读作“西塔等于三十度”。金色弧线表示转过的角。</dd>
+<dt>O，P</dt><dd>O 是字母 O，表示圆心。P 是圆上的动点。单位圆就是半径为 1 的圆。</dd>
+<dt>H</dt><dd>从 P 向横轴作垂线，垂线和横轴相交的点叫垂足 H，坐标为 (x, 0)。</dd>
+<dt>A，B</dt><dd>A 是圆最右边的点 (1, 0)，B 是圆最高的点 (0, 1)。经过 A 的竖直线与经过 B 的水平线都只在一点碰到圆，叫切线。</dd>
+<dt>T</dt><dd>把 OP 向两头延长成直线，和右侧竖直切线相交的点叫 T。AT 量竖直变化，OT 量沿斜线的变化。</dd>
+<dt>U</dt><dd>直线 OP 与上方水平切线相交的点叫 U。BU 量水平变化，OU 量沿斜线的变化。</dd>
+<dt>→</dt><dd>图例中的箭头表示从哪个点量到哪个点。线段长度不为负，函数的正负号还表示方向。画框边缘的箭头表示线继续伸向画外。</dd>
+<dt>=，≈</dt><dd>两个点名之间的等号表示两点重合。数值之间的 ≈ 表示约等于。小方角标示 90° 的直角。</dd>
+</dl></details></section>
 <section id="work" class="card"><div class="split"><span class="eyebrow">01　看图计算</span><button class="miniBtn" id="guide">▷ 分步演示</button></div><div id="what"></div><div id="formula"></div></section>
 <section class="card proof" id="proof"><div class="split"><span class="eyebrow">02　特殊角推导</span><div id="special"></div></div><div id="why"></div></section>
 </div></div>
@@ -43,60 +66,92 @@ function values(a){
  return {a,x,y,v,r,w,label}
 }
 const ang=[0,30,45,60,90,180,270,360];
-let a=30,selected=[0],multi=false,focus=0,fit=false,stage=-1,frame=0,drag=false;
+let a=30,selected=[0],multi=false,focus=0,stage=-1,frame=0,drag=false;
 function button(id,t,fn){const b=document.createElement('button');b.textContent=t;b.onclick=fn;$(id).appendChild(b);return b}
 const buttons=sym.map((s,k)=>{let b=button('funcs','',()=>choose(k));b.className='choice';b.style.setProperty('--c',color[k]);b.innerHTML='<i aria-hidden="true"></i><b>'+s+'</b><span>'+names[k]+'</span>';return b});
 for(let x of ang)button('angles',x+'°',()=>setAngle(x));
 for(let x of [30,45,60,90])button('special',x+'°',()=>setAngle(x));
 function stop(){cancelAnimationFrame(frame);frame=0;stage=-1;$('spin').textContent='↺ 转一整圈';$('guide').textContent='▷ 分步演示'}
 function setAngle(x){stop();a=Math.max(0,Math.min(360,Math.round(x)));render()}
-function configure(list,isMulti,k){stop();selected=list.slice().sort((a,b)=>a-b);multi=isMulti;focus=selected.includes(k)?k:selected[0];fit=false;render();newQuestion()}
+function configure(list,isMulti,k){stop();selected=list.slice().sort((a,b)=>a-b);multi=isMulti;focus=selected.includes(k)?k:selected[0];render();newQuestion()}
 function choose(k){let list=multi?(selected.includes(k)?selected.filter(j=>j!==k):selected.concat(k)):[k];configure(list,multi,k)}
 $('one').onclick=()=>configure([focus??0],false,focus??0);
 $('many').onclick=()=>configure(selected,true,focus);
 $('all').onclick=()=>configure([0,1,2,3,4,5],true,focus??0);
 $('none').onclick=()=>configure([],multi);
 $('reset').onclick=()=>{a=30;configure([0],false,0)};
-$('fit').onclick=()=>{stop();fit=!fit;render()};
+
 $('angle').oninput=e=>setAngle(+e.target.value);
 $('degree').onchange=e=>{setAngle(e.target.value===''?a:+e.target.value);e.target.value=a};
 $('degree').onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
 $('degree').onfocus=e=>{stop();e.target.select()};
 $('minus').onclick=()=>setAngle(a===0?359:a-1);$('plus').onclick=()=>setAngle(a===360?1:a+1);
 const has=k=>selected.includes(k);
+const outside=p=>p[0]<0||p[0]>500||p[1]<0||p[1]>424;
+function describePoints(m){
+ let {v,a,label,w}=m, right=has(2)||has(4),upper=has(3)||has(5),list=[];
+ if(has(0)||has(1))list.push('<p><b>H</b> 是从 P 向横轴作垂线的落脚点，叫垂足。H '+(w?'=':'≈')+' ('+label[1]+', 0)。</p>');
+ function intersection(t){
+  let k=t?2:3,z=v[k],name=t?'T':'U',cut=t?'右侧竖直':'上方水平';
+  let fixed=t?'<b>A</b> 是最右点 (1, 0)。':'<b>B</b> 是最高点 (0, 1)。';
+  let whole= fixed+'<b>'+name+'</b> 是直线 OP 与'+cut+'切线的交点。';
+  let loc=z===null?'此时两线平行，没有交点。':name+' '+(w?'=':'≈')+' ('+(t?'1, '+label[k]:label[k]+', 1')+')';
+  let out=z!==null&&outside(t?[350,212-100*z]:[250+100*z,112]);
+  list.push('<p>'+whole+'<span class="'+(out||z===null?'out':'')+'">'+loc+(out?'，在画外。':z===null?'':'。')+'</span></p>')
+ }
+ if(right)intersection(true);if(upper)intersection(false);
+ if(right&&Math.abs(v[2])>2.12)list.push('<p class="note">越接近竖直方向，横坐标 x 越接近 0。把 y 除以一个很小的非零数，得到的高度绝对值就很大。</p>');
+ if(upper&&Math.abs(v[3])>2.5)list.push('<p class="note">越接近水平方向，纵坐标 y 越接近 0。把 x 除以一个很小的非零数，得到的水平距离就很大。</p>');
+ $('symbolNow').innerHTML=list.join('');
+ let controls=$('near'),code=Number(right)+2*Number(upper);
+ controls.hidden=!code;
+ if(controls.nearCode!==code){
+  controls.nearCode=code;
+  let row=(name,arr)=>'<div class="nearRow"><span>观察 '+name+' 点</span>'+arr.map(t=>'<button data-near="'+t+'">'+t+'°</button>').join('')+'</div>';
+  controls.innerHTML=(right?row('T',[60,75,89,90,91]):'')+(upper?row('U',[30,15,1,0,359]):'')
+ }
+ for(const b of controls.getElementsByTagName('button'))b.className=+b.dataset.near===a?'pick':'';
+}
+$('near').onclick=e=>{if(e.target.dataset.near!==undefined)setAngle(+e.target.dataset.near)};
+
 function graph(m){
  const {x,y,v}=m,inside=has(0)||has(1),right=has(2)||has(4),upper=has(3)||has(5),outer=right||upper,ox=250,oy=212;
- const max=Math.max(1,right?Math.abs(v[2]):0,upper?Math.abs(v[3]):0),R=!outer?165:fit?Math.min(100,172/max):100;
+ const R=outer?100:165;
  const xy=(x,y)=>[ox+x*R,oy-y*R],add=(p,x,y)=>[p[0]+x,p[1]+y],mix=(p,q,t)=>[p[0]+t*(q[0]-p[0]),p[1]+t*(q[1]-p[1])];
  const O=xy(0,0),P=xy(x,y),H=xy(x,0),A=xy(1,0),B=xy(0,1),T=xy(1,v[2]),U=xy(v[3],1);
- let art='',pts=[],avoid=[],far=[],undefinedAt=[],show=stage===-1?1:stage;
+ let art='<defs><clipPath id="viewclip"><rect x="0" y="0" width="500" height="424"/></clipPath></defs><g clip-path="url(#viewclip)">',pts=[],avoid=[],far=[],undefinedAt=[],show=stage===-1?1:stage;
  function line(p,q,col,w=2,dash='',alpha=1){art+='<line x1="'+p[0]+'" y1="'+p[1]+'" x2="'+q[0]+'" y2="'+q[1]+'" stroke="'+col+'" stroke-width="'+w+'" stroke-linecap="round" stroke-dasharray="'+dash+'" opacity="'+alpha+'"/>'}
  function dot(p,col,r=5){art+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+r+'" fill="'+col+'" stroke="'+bg+'" stroke-width="2"/>'}
  function txt(p,t,col=white,size=19){art+='<text x="'+p[0]+'" y="'+(p[1]+size*.34)+'" text-anchor="middle" fill="'+col+'" font-size="'+size+'">'+t+'</text>'}
  function poly(ps,fill,stroke='none',w=2){art+='<polyline points="'+ps.map(p=>p.join(',')).join(' ')+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+w+'"/>'}
  function pin(p,t,col,dx,dy){let u=pts.find(z=>Math.hypot(z.p[0]-p[0],z.p[1]-p[1])<.01);if(u)u.t+='='+t;else pts.push({p,t,col,dx,dy})}
  function tip(p,q,col){let d=Math.atan2(q[1]-p[1],q[0]-p[0]);for(let k of [-.52,.52])line(q,add(q,-10*Math.cos(d+k),-10*Math.sin(d+k)),col,3)}
- function mark(k,p,q){if(!has(k))return;art+='<g data-segment="'+sym[k]+'">';let z=mix(p,q,show);line(p,z,color[k],6.5);for(let j=1;j<9;j++)avoid.push(mix(p,z,j/9));art+='</g>'}
+ function mark(k,p,q){if(!has(k))return;art+='<g data-segment="'+sym[k]+'">';let z=mix(p,q,show);
+  const overlap=has(4)&&has(5)&&x*y>0;
+  line(p,z,color[k],overlap&&k===4?9:overlap&&k===5?4:6.5);for(let j=1;j<9;j++)avoid.push(mix(p,z,j/9));art+='</g>'}
  function corner(p,dx,dy){poly([add(p,dx,0),add(p,dx,dy),add(p,0,dy)],'none',muted,1.5)}
- const end=(q)=>mix(O,q,Math.min(1,209/Math.abs(q[0]-ox),173/Math.abs(q[1]-oy)));
+ function continuation(p,q,col){
+  const dx=q[0]-p[0],dy=q[1]-p[1],f=Math.min(dx?((dx>0?493:7)-p[0])/dx:Infinity,dy?((dy>0?417:7)-p[1])/dy:Infinity);
+  if(f<1)tip(p,mix(p,q,f),col)
+ }
  for(let j=-5;j<=5;j++)if(j){line([ox+50*j,8],[ox+50*j,416],'#162c40',1);line([7,oy+50*j],[493,oy+50*j],'#162c40',1)}
  line([12,oy],[486,oy],'#6c899e',1.8);line([ox,411],[ox,13],'#6c899e',1.8);
  tip(O,[486,oy],'#6c899e');tip(O,[ox,13],'#6c899e');txt([482,oy+19],'x',muted,16);txt([ox-17,15],'y',muted,16);
  art+='<circle cx="250" cy="212" r="'+R+'" fill="#143047" fill-opacity=".3" stroke="#7c9ab2" stroke-width="2.4"/>';
  if(R>40)for(let j=0;j<360;j+=15){let p=xy(Math.cos(j*D),Math.sin(j*D));line(mix(O,p,1-5/R),p,muted,j%90===0?2.5:1.2)}
  if(inside){poly([O,H,P,O],'#18384d');line(O,H,'#8fa9bd',2,'5 5');line(H,P,'#8fa9bd',2,'5 5');if(R*Math.min(Math.abs(x),Math.abs(y))>18)corner(H,-10*Math.sign(x),-10*Math.sign(y))}
- if(right)line([A[0],14],[A[0],410],'#7b98b3',2,'7 6');
- if(upper)line([12,B[1]],[488,B[1]],'#7b98b3',2,'7 6');
+ if(right)line([A[0],0],[A[0],424],'#7b98b3',2,'7 6');
+ if(upper)line([0,B[1]],[500,B[1]],'#7b98b3',2,'7 6');
  if(outer&&((right&&x===0)||(upper&&y===0)))line(xy(-x*300/R,-y*300/R),xy(x*300/R,y*300/R),'#a1b5c8',2,'6 5');
  const extensions=[];
  for(const [on,k,h,q,p,name] of [[right,2,4,T,A,'T'],[upper,3,5,U,B,'U']]){
   if(!on)continue;
   if(v[k]===null){undefinedAt.push(name);continue}
-  let out=Math.abs(v[k])*R>(k===2?173:209),z=end(q);
-  line(O,z,'#a4b9cf',2.4,'6 5');line(p,z,'#8fa8bd',2);
+  const out=outside(q),z=q;
+  line(O,q,'#afc7dc',2.4,'6 5');line(p,q,'#93afc5',2);
   if(Math.abs(v[k])*R>18&&R>18){if(k===2)corner(A,-9,-9*Math.sign(v[k]));else corner(B,9*Math.sign(v[k]),9)}
   if(!out)pin(q,name,has(k)?color[k]:color[h],k===2?1:Math.sign(v[k]),k===2?-Math.sign(v[k]||1):-1);
-  else {far.push(name);tip(p,z,has(k)?color[k]:muted);txt(add(z,k===2?0:Math.sign(v[k])*16,k===2?-Math.sign(v[k])*15:0),name,white,17)}
+  else {far.push(name)}
   extensions.push([k,h,p,z,out]);
  }
  if(R>45&&a>0){let arc=[];for(let j=0;j<=a;j++)arc.push(xy(31*Math.cos(j*D)/R,31*Math.sin(j*D)/R));poly(arc,'none',gold,2.5);if((a>=24&&a<=150)||(a>=212&&a<=335))txt(add(O,51*Math.cos(a*D/2),-51*Math.sin(a*D/2)),'θ',gold,17)}
@@ -104,14 +159,11 @@ function graph(m){
  mark(0,H,P);mark(1,O,H);
  for(let [k,h,p,z,out] of extensions){
   mark(k,p,z);
+  if(out)continuation(p,z,has(k)?color[k]:muted);
   if(has(h)){
-   let both=has(4)&&has(5),offset=both?(h===4?15:-15):0,shift=q=>add(q,y*offset,x*offset);
-   if(offset)for(let q of [O,z]){
-    line(q,shift(q),color[h],1.5,'3 3');
-    if(!out||q===O)line(add(shift(q),-5*y,-5*x),add(shift(q),5*y,5*x),color[h],2.2)
-   }
-   mark(h,shift(O),shift(z));if(out)tip(shift(O),shift(z),color[h]);
-  }
+   mark(h,O,z);
+   if(out)continuation(O,z,color[h])
+  }else if(out)continuation(O,z,'#b7cde2');
  }
  pin(O,'O',white,-1,y<0?-1:1);
  if(inside)pin(H,'H',has(1)?color[1]:white,0,y<0?-1:1);
@@ -134,9 +186,17 @@ function graph(m){
   }
   if(pos){if(Math.hypot(pos[0]-p[0],pos[1]-p[1])>29)line(mix(p,pos,.2),mix(p,pos,.73),col,1.2);boxes.push([...pos,w]);txt(pos,t,t.includes('P')?gold:col,18)}
  }
- fig.innerHTML=art;
- $('fit').hidden=!outer;$('fit').textContent=fit?'固定比例':'适应交点';
- let status=undefinedAt.length?'直线 OP 与'+(undefinedAt[0]==='T'?'右':'上')+'切线平行，没有交点 '+undefinedAt[0]+'。':far.length?'交点 '+far.join('、')+' 在图外。点“适应交点”缩小查看。':has(4)&&has(5)?'两条斜线沿同一直线，量线错开显示。短刻度对准端点。':a===45&&right&&upper?'T 和 U 重合，因为向右 1、向上 1 正好构成 45°。':!selected.length?'从上面选择一个函数开始。':multi?'点上方函数名添加或取消，颜色和线段一一对应。':'点函数名直接切换，选“多选对比”可以叠加。';
+ fig.innerHTML=art+'</g><rect x="0.75" y="0.75" width="498.5" height="422.5" fill="none" stroke="#2b4359" stroke-width="1.5" pointer-events="none"/>';
+ let status;
+ if(undefinedAt.length){
+  const t=undefinedAt[0]==='T';
+  status='θ = '+a+'°，直线 OP 与'+(t?'右':'上')+'切线平行，没有交点 '+undefinedAt[0]+'。'+(t?'横坐标 x':'纵坐标 y')+' 为 0，不能作除数。'
+ }else if(far.length){
+  const t=far[0]==='T',z=t?v[2]:v[3],where=t?(z>0?'上':'下'):(z>0?'右':'左');
+  const idx=t?(has(2)?2:4):(has(3)?3:5);status=far[0]+' 在画框'+where+'方，交点仍然存在。'+seg[idx]+' 长约为 '+fmt(Math.abs(v[idx]))+' 个半径。箭头表示线还在延伸。'
+ }else if(right&&upper&&Math.abs(v[2]-1)<1e-10)status='T 与 U 重合在 (1, 1)，两个字母标在同一点。';
+ else if(has(4)&&has(5)&&x*y>0)status='OT 和 OU 在同一方向。粉线画得较细，方便看到两段重合的部分。';
+ else status=!selected.length?'从上方选择一个函数开始。':outer?'圆的大小固定。拖动 P，观察交点怎样沿切线移动。':multi?'点上方函数名添加或取消，颜色和线段一一对应。':'点函数名直接切换，选“多选对比”可以叠加。';
  $('status').textContent=status;$('status').className=undefinedAt.length||far.length?'warn':'';
 }
 const descriptions=[
@@ -160,7 +220,7 @@ function answer(m,k){let {a,v,label,w}=m;return sym[k]+' '+a+'° '+(v[k]===null?
 function math(m,k){
  const {x,y,v,a,label,w}=m;
  let xx=label[1],yy=label[0],num=[yy,xx,yy,xx,'1','1'][k],den=['1','1',xx,yy,xx,yy][k];
- let title='<h2>'+names[k]+' '+sym[k]+'<span>'+en[k]+'　'+seg[k][0]+' → '+seg[k][1]+'</span></h2>';
+ let title='<h2>'+names[k]+' '+sym[k]+'<span>'+en[k]+'　'+(v[k]===null?'无交点':seg[k][0]+' → '+seg[k][1])+'</span></h2>';
  let isAcute=a>0&&a<90,missing=v[k]===null;
  let read=missing?('直线 OP 与'+(k===2||k===4?'右切线平行，找不到 T。':'上切线平行，找不到 U。')):descriptions[k];
  if(!missing&&v[k]===0)read+='此时 '+seg[k][0]+' 与 '+seg[k][1]+' 重合，读数为 0。';
@@ -176,7 +236,7 @@ function math(m,k){
 }
 function explain(m){
  const {a,x,y,v,label,w}=m;
- $('legend').innerHTML=selected.map(k=>'<div class="legendItem" style="color:'+color[k]+'"><b>'+names[k]+' '+sym[k]+'</b><span>'+seg[k][0]+' → '+seg[k][1]+'</span><strong>'+(v[k]===null?'':w?'= ':'≈ ')+label[k]+'</strong></div>').join('');
+ $('legend').innerHTML=selected.map(k=>'<div class="legendItem" style="color:'+color[k]+'"><b>'+names[k]+' '+sym[k]+'</b><span>'+(v[k]===null?'无交点':seg[k][0]+' → '+seg[k][1])+'</span><strong>'+(v[k]===null?'':w?'= ':'≈ ')+label[k]+'</strong></div>').join('');
  $('guide').hidden=!selected.length;
  $('inlineRule').textContent=selected.length===1?sym[focus]+' θ = '+(a>0&&a<90?ratio[focus]+' = ':'')+expr[focus]:'';
  if(!selected.length){$('what').innerHTML='选一个函数，就能看到对应的线段、公式和计算过程。';$('formula').innerHTML='';return}
@@ -251,12 +311,12 @@ function render(){
  $('one').setAttribute('aria-pressed',!multi);$('many').setAttribute('aria-pressed',multi);$('funcs').className=multi?'multi':'';
  buttons.forEach((b,k)=>{b.setAttribute('aria-pressed',has(k));b.firstElementChild.textContent=has(k)?'✓':''});
  graph(m);sheet();
- let key=a+'|'+selected.join();if(key!==lastCalc){lastCalc=key;explain(m);proof(m)}
+ let key=a+'|'+selected.join();if(key!==lastCalc){lastCalc=key;describePoints(m);explain(m);proof(m)}
 }
 function run(mode){
  let was=frame&&mode===(stage<0?'spin':'guide');stop();if(was){render();return}
  let start=performance.now(),base=a===360?0:a,prev=-1;
- if(mode==='spin'){$('spin').textContent='Ⅱ 暂停旋转';fit=false}
+ if(mode==='spin'){$('spin').textContent='Ⅱ 暂停旋转'}
  else{$('guide').textContent='■ 结束演示';stage=0}
  function loop(now){
   const t=(now-start)/1000;
@@ -269,12 +329,14 @@ function run(mode){
     stage=1;graph(values(a));
     let el=fig.querySelector('[data-segment="'+sym[k]+'"]');
     let caption=values(a).v[k]===null?names[k]+'没有定义。切线和直线 OP 平行。':p<1.3?'先找到 '+seg[k][0]+'，从这里开始量。':p<3.1?'沿'+['竖直','水平','竖直','水平','斜线','斜线'][k]+'方向，量到 '+seg[k][1]+'。':names[k]+'对应 '+seg[k]+'。'+answer(values(a),k);
-    if(!fit&&((k===2||k===4)&&Math.abs(values(a).v[2])>1.73||(k===3||k===5)&&Math.abs(values(a).v[3])>2.09))caption='交点在图外，箭头只表示延伸方向。点“适应交点”可看全。';
+    const pointValue=values(a).v[k===2||k===4?2:3];
+    const beyond=k>1&&pointValue!==null&&outside(k===2||k===4?[350,212-100*pointValue]:[250+100*pointValue,112]);
+    if(beyond)caption=$('status').textContent;
     if(el){
       let path=el.querySelector('line'),f=Math.min(1,Math.max(0,(p-1.25)/1.8));
       let l=+path.getAttribute('x1'),h=+path.getAttribute('y1'),u=+path.getAttribute('x2'),b=+path.getAttribute('y2');
       path.setAttribute('x2',l+(u-l)*f);path.setAttribute('y2',h+(b-h)*f);
-      let d=document.createElementNS('http://www.w3.org/2000/svg','circle');d.setAttribute('cx',l+(u-l)*f);d.setAttribute('cy',h+(b-h)*f);d.setAttribute('r',8);d.setAttribute('fill',color[k]);d.setAttribute('stroke','white');d.setAttribute('stroke-width',2);fig.appendChild(d)
+      let d=document.createElementNS('http://www.w3.org/2000/svg','circle');d.setAttribute('cx',l+(u-l)*f);d.setAttribute('cy',h+(b-h)*f);d.setAttribute('r',8);d.setAttribute('fill',color[k]);d.setAttribute('stroke','white');d.setAttribute('stroke-width',2);if(!outside([l+(u-l)*f,h+(b-h)*f]))fig.querySelector('g[clip-path]').appendChild(d)
     }
     $('status').textContent=caption;
   }
